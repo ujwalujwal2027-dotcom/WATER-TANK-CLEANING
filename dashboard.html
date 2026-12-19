@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | Anil Jamadhade</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #06182b;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.logout {
+    background: #ef4444;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.welcome {
+    padding: 45px 7%;
+}
+
+.welcome h1 {
+    color: #075985;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.services {
+    padding: 20px 7% 60px;
+}
+
+.services h2 {
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    color: #075985;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.card a {
+    display: inline-block;
+    background: #0891b2;
+    color: white;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.card a:hover {
+    background: #075985;
+}
+
+.contact {
+    text-align: center;
+    background: #e0f2fe;
+    padding: 40px 20px;
+}
+
+.contact h2 {
+    color: #075985;
+    margin-bottom: 12px;
+}
+
+.contact p {
+    color: #475569;
+    line-height: 1.7;
+}
+
+footer {
+    background: #06182b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .service-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .welcome {
+        padding: 35px 5%;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .services {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        💧 ANIL <span>JAMADHADE</span>
+    </div>
+
+    <a href="login.html" class="logout">
+        LOGOUT
+    </a>
+</header>
+
+<section class="welcome">
+    <h1>Welcome to Dashboard!</h1>
+
+    <p>
+        ANIL JAMADHADE WATER TANK CLEANING SERVICES
+        <br>
+        Clean Water. Healthy Life.
+    </p>
+</section>
+
+<section class="services">
+
+    <h2>Our Cleaning Services</h2>
+
+    <div class="service-grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700"
+            alt="Water Tank Cleaning">
+
+            <div class="card-content">
+                <h3>Water Tank Cleaning</h3>
+
+                <p>
+                    Professional water tank cleaning
+                    for clean and healthy water.
+                </p>
+
+                <a href="water-tank-cleaning.html">
+                    View Details →
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1504610926078-a1611febcad3?w=700"
+            alt="Underground Tank Cleaning">
+
+            <div class="card-content">
+                <h3>Underground Tank Cleaning</h3>
+
+                <p>
+                    Complete cleaning service for
+                    underground water storage tanks.
+                </p>
+
+                <a href="underground-tank-cleaning.html">
+                    View Details →
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700"
+            alt="Overhead Tank Cleaning">
+
+            <div class="card-content">
+                <h3>Overhead Tank Cleaning</h3>
+
+                <p>
+                    Professional overhead water tank
+                    cleaning service.
+                </p>
+
+                <a href="overhead-tank-cleaning.html">
+                    View Details →
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact">
+    <h2>Need Our Services?</h2>
+
+    <p>
+        Contact ANIL JAMADHADE
+        <br>
+        Clean Water. Healthy Life.
+    </p>
+
+    <br>
+
+    <a href="contact.html">Contact Us →</a>
+</section>
+
+<footer>
+    © 2026 ANIL JAMADHADE
+    <br><br>
+    WATER TANK CLEANING SERVICES
+    <br>
+    All Rights Reserved.
+</footer>
+
+</body>
+</html>
