@@ -3,119 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Login | Anil Jamadhade Water Tank Cleaning</title>
+<title>Customer Login | Anil Jamadhade</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:linear-gradient(135deg,#06182b,#075985,#0891b2);
 }
 
-body {
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: linear-gradient(135deg, #06182b, #075985, #0891b2);
+.login-container{
+width:100%;
+max-width:420px;
+background:white;
+padding:35px 30px;
+border-radius:18px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+text-align:center;
 }
 
-.login-container {
-    width: 100%;
-    max-width: 420px;
-    background: white;
-    padding: 40px 30px;
-    border-radius: 18px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-    text-align: center;
+.logo{font-size:42px;margin-bottom:12px}
+h1{color:#075985;font-size:25px;margin-bottom:8px}
+.subtitle{color:#64748b;font-size:13px;margin-bottom:25px}
+
+.input-group{text-align:left;margin-bottom:17px}
+label{display:block;color:#334155;font-weight:bold;margin-bottom:8px}
+
+input{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+font-size:15px;
 }
 
-.logo {
-    font-size: 42px;
-    margin-bottom: 12px;
+.main-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:8px;
+background:#0891b2;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+margin-top:8px;
 }
 
-h1 {
-    color: #075985;
-    font-size: 27px;
-    margin-bottom: 8px;
-}
+.links{margin-top:18px;font-size:14px}
+.links a{color:#075985;text-decoration:none;cursor:pointer}
+#message{margin-top:15px;font-size:14px;font-weight:bold}
+.hidden{display:none}
 
-.subtitle {
-    color: #64748b;
-    font-size: 14px;
-    margin-bottom: 30px;
-}
-
-.input-group {
-    text-align: left;
-    margin-bottom: 20px;
-}
-
-label {
-    display: block;
-    color: #334155;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #0891b2;
-}
-
-.login-btn {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 8px;
-    background: #0891b2;
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.login-btn:hover {
-    background: #075985;
-}
-
-#message {
-    margin-top: 18px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.back-link {
-    display: inline-block;
-    margin-top: 25px;
-    color: #075985;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.back-link:hover {
-    text-decoration: underline;
-}
-
-.footer {
-    margin-top: 25px;
-    color: #94a3b8;
-    font-size: 12px;
-}
-
+.footer{margin-top:25px;color:#94a3b8;font-size:12px}
 </style>
 </head>
 
@@ -123,81 +69,186 @@ input:focus {
 
 <div class="login-container">
 
-    <div class="logo">💧</div>
+<div class="logo">💧</div>
+<h1>ANIL JAMADHADE</h1>
+<p class="subtitle">WATER TANK CLEANING SERVICES</p>
 
-    <h1>ANIL JAMADHADE</h1>
+<div id="signupFields" class="hidden">
+<div class="input-group">
+<label>Customer Name</label>
+<input type="text" id="customerName" placeholder="Enter your name">
+</div>
+</div>
 
-    <p class="subtitle">
-        WATER TANK CLEANING SERVICES
-    </p>
+<div class="input-group">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email">
+</div>
 
-    <form id="loginForm">
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password">
+</div>
 
-        <div class="input-group">
-            <label>Username</label>
-            <input
-                type="text"
-                id="username"
-                placeholder="Enter Username"
-                required
-            >
-        </div>
+<button class="main-btn" id="mainButton">LOGIN →</button>
 
-        <div class="input-group">
-            <label>Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter Password"
-                required
-            >
-        </div>
+<p id="message"></p>
 
-        <button type="submit" class="login-btn">
-            LOGIN →
-        </button>
+<div class="links">
+<a id="forgotLink">Forgot Password?</a>
+<br><br>
+<span id="accountText">New Customer?</span>
+<a id="toggleLink">Create New Account</a>
+</div>
 
-        <p id="message"></p>
+<a href="index.html" class="links" style="display:block">
+← Back to Homepage
+</a>
 
-    </form>
-
-    <a href="index.html" class="back-link">
-        ← Back to Homepage
-    </a>
-
-    <div class="footer">
-        Clean Water. Healthy Life.
-    </div>
+<div class="footer">Clean Water. Healthy Life.</div>
 
 </div>
 
-<script>
-document.getElementById("loginForm").addEventListener("submit", function(e) {
+<script type="module">
 
-    e.preventDefault();
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
-    const username = document.getElementById("username").value;
-    const password = document.getElementById("password").value;
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+sendPasswordResetEmail,
+updateProfile
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-    const message = document.getElementById("message");
+const firebaseConfig = {
+apiKey: "AIzaSyCbexGiiPvGK5iznsPbri2cOd8cq1h1NCo",
+authDomain: "anil-water-tank-cleaning.firebaseapp.com",
+projectId: "anil-water-tank-cleaning",
+storageBucket: "anil-water-tank-cleaning.firebasestorage.app",
+messagingSenderId: "447019740564",
+appId: "1:447019740564:web:6c4ed24c98b166a008f381",
+measurementId: "G-5N2DW9XTPW"
+};
 
-    // Demo login only. Not secure for real accounts.
-    if (username === "admin" && password === "1234") {
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-        message.style.color = "green";
-        message.innerText = "Login Successful!";
-        setTimeout(function() {
-    window.location.href = "dashboard.html";
-}, 1000);
+let signupMode = false;
 
-    } else {
+const message = document.getElementById("message");
+const mainButton = document.getElementById("mainButton");
+const toggleLink = document.getElementById("toggleLink");
+const forgotLink = document.getElementById("forgotLink");
 
-        message.style.color = "red";
-        message.innerText = "Invalid Username or Password!";
+function showMessage(text,color="red"){
+message.style.color=color;
+message.innerText=text;
+}
 
-    }
+toggleLink.addEventListener("click",function(){
+
+signupMode = !signupMode;
+
+document.getElementById("signupFields").classList.toggle("hidden",!signupMode);
+
+mainButton.innerText = signupMode ? "CREATE ACCOUNT" : "LOGIN →";
+toggleLink.innerText = signupMode ? "Login Here" : "Create New Account";
+document.getElementById("accountText").innerText = signupMode ? "Already have an account?" : "New Customer?";
+
+forgotLink.style.display = signupMode ? "none" : "inline";
+message.innerText = "";
 
 });
+
+mainButton.addEventListener("click",async function(){
+
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+const name = document.getElementById("customerName").value.trim();
+
+if(!email || !password){
+showMessage("Please enter email and password.");
+return;
+}
+
+if(password.length < 6){
+showMessage("Password must be at least 6 characters.");
+return;
+}
+
+mainButton.disabled = true;
+
+try{
+
+if(signupMode){
+
+if(!name){
+showMessage("Please enter your name.");
+mainButton.disabled = false;
+return;
+}
+
+const result = await createUserWithEmailAndPassword(auth,email,password);
+
+await updateProfile(result.user,{displayName:name});
+
+showMessage("Account created successfully!","green");
+
+}else{
+
+await signInWithEmailAndPassword(auth,email,password);
+
+showMessage("Login Successful!","green");
+
+}
+
+setTimeout(function(){
+window.location.href = "dashboard.html";
+},1200);
+
+}catch(error){
+
+const errors = {
+"auth/email-already-in-use":"This email is already registered.",
+"auth/invalid-email":"Please enter a valid email.",
+"auth/weak-password":"Please choose a stronger password.",
+"auth/invalid-credential":"Incorrect email or password.",
+"auth/network-request-failed":"Check your internet connection."
+};
+
+showMessage(errors[error.code] || error.message);
+mainButton.disabled = false;
+
+}
+
+});
+
+forgotLink.addEventListener("click",async function(){
+
+const email = document.getElementById("email").value.trim();
+
+if(!email){
+showMessage("Please enter your email address first.");
+return;
+}
+
+try{
+
+await sendPasswordResetEmail(auth,email);
+
+showMessage("Password reset link sent. Check your email.","green");
+
+}catch(error){
+
+showMessage(error.message);
+
+}
+
+});
+
 </script>
 
 </body>
