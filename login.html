@@ -56,6 +56,8 @@ cursor:pointer;
 margin-top:8px;
 }
 
+.main-btn:disabled{opacity:.6;cursor:not-allowed}
+
 .links{margin-top:18px;font-size:14px}
 .links a{color:#075985;text-decoration:none;cursor:pointer}
 #message{margin-top:15px;font-size:14px;font-weight:bold}
@@ -74,10 +76,17 @@ margin-top:8px;
 <p class="subtitle">WATER TANK CLEANING SERVICES</p>
 
 <div id="signupFields" class="hidden">
+
 <div class="input-group">
 <label>Customer Name</label>
 <input type="text" id="customerName" placeholder="Enter your name">
 </div>
+
+<div class="input-group">
+<label>Mobile Number</label>
+<input type="tel" id="mobile" placeholder="Enter 10 digit mobile number" maxlength="10">
+</div>
+
 </div>
 
 <div class="input-group">
@@ -123,6 +132,14 @@ updateProfile
 }
 from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
+import {
+getFirestore,
+doc,
+setDoc,
+serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
 const firebaseConfig = {
 apiKey: "AIzaSyCbexGiiPvGK5iznsPbri2cOd8cq1h1NCo",
 authDomain: "anil-water-tank-cleaning.firebaseapp.com",
@@ -135,6 +152,7 @@ measurementId: "G-5N2DW9XTPW"
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
 let signupMode = false;
 
@@ -156,7 +174,9 @@ document.getElementById("signupFields").classList.toggle("hidden",!signupMode);
 
 mainButton.innerText = signupMode ? "CREATE ACCOUNT" : "LOGIN →";
 toggleLink.innerText = signupMode ? "Login Here" : "Create New Account";
-document.getElementById("accountText").innerText = signupMode ? "Already have an account?" : "New Customer?";
+
+document.getElementById("accountText").innerText =
+signupMode ? "Already have an account?" : "New Customer?";
 
 forgotLink.style.display = signupMode ? "none" : "inline";
 message.innerText = "";
@@ -168,6 +188,7 @@ mainButton.addEventListener("click",async function(){
 const email = document.getElementById("email").value.trim();
 const password = document.getElementById("password").value;
 const name = document.getElementById("customerName").value.trim();
+const mobile = document.getElementById("mobile").value.trim();
 
 if(!email || !password){
 showMessage("Please enter email and password.");
@@ -179,21 +200,47 @@ showMessage("Password must be at least 6 characters.");
 return;
 }
 
+if(signupMode){
+
+if(!name){
+showMessage("Please enter your name.");
+return;
+}
+
+if(!/^[6-9][0-9]{9}$/.test(mobile)){
+showMessage("Please enter a valid 10 digit mobile number.");
+return;
+}
+
+}
+
 mainButton.disabled = true;
 
 try{
 
 if(signupMode){
 
-if(!name){
-showMessage("Please enter your name.");
-mainButton.disabled = false;
-return;
-}
-
 const result = await createUserWithEmailAndPassword(auth,email,password);
 
 await updateProfile(result.user,{displayName:name});
+
+try{
+
+await setDoc(doc(db,"users",result.user.uid),{
+uid:result.user.uid,
+username:name,
+email:email,
+mobile:mobile,
+createdAt:serverTimestamp()
+});
+
+}catch(saveError){
+
+showMessage("Account created, but customer details could not be saved. Please contact support.");
+mainButton.disabled = false;
+return;
+
+}
 
 showMessage("Account created successfully!","green");
 
