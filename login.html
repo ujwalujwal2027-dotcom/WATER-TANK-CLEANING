@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | Anil Jamadhade Water Tank Cleaning</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #06182b, #075985, #0891b2);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px 30px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.logo {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: #075985;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #334155;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #0891b2;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #0891b2;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #075985;
+}
+
+#message {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #075985;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">💧</div>
+
+    <h1>ANIL JAMADHADE</h1>
+
+    <p class="subtitle">
+        WATER TANK CLEANING SERVICES
+    </p>
+
+    <form id="loginForm">
+
+        <div class="input-group">
+            <label>Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter Username"
+                required
+            >
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Password"
+                required
+            >
+        </div>
+
+        <button type="submit" class="login-btn">
+            LOGIN →
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+
+    <a href="index.html" class="back-link">
+        ← Back to Homepage
+    </a>
+
+    <div class="footer">
+        Clean Water. Healthy Life.
+    </div>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const message = document.getElementById("message");
+
+    // Demo login only. Not secure for real accounts.
+    if (username === "admin" && password === "1234") {
+
+        message.style.color = "green";
+        message.innerText = "Login Successful!";
+
+    } else {
+
+        message.style.color = "red";
+        message.innerText = "Invalid Username or Password!";
+
+    }
+
+});
+</script>
+
+</body>
+</html>
