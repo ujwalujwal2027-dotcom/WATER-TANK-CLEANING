@@ -17,7 +17,26 @@ body {
     background: #06182b;
 }
 
+.language-box {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.language-box select {
+    padding: 11px 15px;
+    border-radius: 8px;
+    border: 1px solid #57d9ff;
+    background: #ffffff;
+    color: #06182b;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
 .welcome {
+    position: relative;
     min-height: 100vh;
     background:
     linear-gradient(rgba(0,20,45,.62), rgba(0,15,35,.78)),
@@ -90,20 +109,76 @@ p {
 <body>
 
 <section class="welcome">
+
+    <div class="language-box">
+        <select id="language" onchange="changeLanguage()">
+            <option value="mr">मराठी</option>
+            <option value="hi">हिंदी</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+
     <div class="content">
 
-        <div class="small">WELCOME TO</div>
+        <div class="small" id="welcomeText">स्वागत आहे</div>
 
         <h1>ANIL JAMADHADE</h1>
 
-        <h2>WATER TANK CLEANING SERVICES</h2>
+        <h2 id="serviceText">वॉटर टँक क्लीनिंग सर्व्हिसेस</h2>
 
-        <p>Clean Water. Healthy Life.</p>
+        <p id="sloganText">स्वच्छ पाणी, निरोगी जीवन!</p>
 
-        <a href="login.html" class="next">NEXT →</a>
+        <a href="login.html" class="next" id="nextButton">
+            पुढे जा →
+        </a>
 
     </div>
 </section>
+
+<script>
+const translations = {
+    mr: {
+        welcome: "स्वागत आहे",
+        service: "वॉटर टँक क्लीनिंग सर्व्हिसेस",
+        slogan: "स्वच्छ पाणी, निरोगी जीवन!",
+        next: "पुढे जा →"
+    },
+    hi: {
+        welcome: "आपका स्वागत है",
+        service: "वॉटर टैंक क्लीनिंग सर्विसेज",
+        slogan: "स्वच्छ पानी, स्वस्थ जीवन!",
+        next: "आगे बढ़ें →"
+    },
+    en: {
+        welcome: "WELCOME TO",
+        service: "WATER TANK CLEANING SERVICES",
+        slogan: "Clean Water. Healthy Life.",
+        next: "NEXT →"
+    }
+};
+
+function changeLanguage() {
+    const lang = document.getElementById("language").value;
+    const text = translations[lang];
+
+    document.getElementById("welcomeText").textContent = text.welcome;
+    document.getElementById("serviceText").textContent = text.service;
+    document.getElementById("sloganText").textContent = text.slogan;
+    document.getElementById("nextButton").textContent = text.next;
+
+    document.documentElement.lang = lang;
+
+    localStorage.setItem("websiteLanguage", lang);
+}
+
+window.onload = function() {
+    const savedLanguage =
+        localStorage.getItem("websiteLanguage") || "mr";
+
+    document.getElementById("language").value = savedLanguage;
+    changeLanguage();
+};
+</script>
 
 </body>
 </html>
