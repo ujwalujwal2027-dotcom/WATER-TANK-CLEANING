@@ -31,18 +31,6 @@ body {
     box-shadow: 0 10px 35px rgba(0,0,0,0.25);
 }
 
-.language-box {
-    text-align: right;
-    margin-bottom: 15px;
-}
-
-.language-box select {
-    padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    font-size: 14px;
-}
-
 h2 {
     text-align: center;
     color: #075985;
@@ -111,6 +99,11 @@ input:focus {
     background: #0369a1;
 }
 
+.main-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .links {
     text-align: center;
     margin-top: 17px;
@@ -158,52 +151,71 @@ input:focus {
 
 <div class="login-container">
 
-    <div class="language-box">
-        <select id="language" onchange="changeLanguage()">
-            <option value="mr">मराठी</option>
-            <option value="hi">हिंदी</option>
-            <option value="en">English</option>
-        </select>
-    </div>
-
     <h2 id="heading">ग्राहक लॉगिन</h2>
-    <p class="subtitle" id="subtitle">Anil Jamadhade - Water Tank Cleaning Services</p>
+
+    <p class="subtitle" id="subtitle">
+        Anil Jamadhade - Water Tank Cleaning Services
+    </p>
 
     <form id="authForm">
 
         <div id="signupFields" class="hidden">
+
             <label id="nameLabel">पूर्ण नाव</label>
-            <input type="text" id="customerName" placeholder="तुमचे पूर्ण नाव">
+            <input type="text" id="customerName"
+            placeholder="तुमचे पूर्ण नाव">
 
             <label id="mobileLabel">मोबाईल नंबर</label>
-            <input type="tel" id="mobile" maxlength="10" placeholder="मोबाईल नंबर">
+            <input type="tel" id="mobile"
+            maxlength="10" placeholder="मोबाईल नंबर">
+
         </div>
 
         <label id="emailLabel">ईमेल</label>
-        <input type="email" id="email" placeholder="तुमचा ईमेल" required>
+        <input type="email" id="email"
+        placeholder="तुमचा ईमेल" required>
 
         <label id="passwordLabel">पासवर्ड</label>
+
         <div class="password-box">
-            <input type="password" id="password" placeholder="पासवर्ड टाका" required>
-            <button type="button" onclick="togglePassword()" id="eyeButton">Show</button>
+            <input type="password" id="password"
+            placeholder="पासवर्ड टाका" required>
+
+            <button type="button"
+            onclick="togglePassword()"
+            id="eyeButton">दाखवा</button>
         </div>
 
-        <button type="submit" class="main-btn" id="submitButton">
+        <button type="submit"
+        class="main-btn" id="submitButton">
             लॉगिन करा
         </button>
 
     </form>
 
     <div class="links">
-        <a id="forgotLink" onclick="forgotPassword()">पासवर्ड विसरलात?</a>
+
+        <a id="forgotLink"
+        onclick="forgotPassword()">
+            पासवर्ड विसरलात?
+        </a>
+
         <br>
-        <span id="accountText">नवीन ग्राहक आहात?</span>
-        <a id="modeLink" onclick="toggleMode()">नवीन खाते तयार करा</a>
+
+        <span id="accountText">
+            नवीन ग्राहक आहात?
+        </span>
+
+        <a id="modeLink" onclick="toggleMode()">
+            नवीन खाते तयार करा
+        </a>
+
     </div>
 
     <p class="message" id="message"></p>
 
-    <a href="index.html" class="back-link" id="backLink">
+    <a href="index.html"
+    class="back-link" id="backLink">
         मुख्य पृष्ठावर परत जा
     </a>
 
@@ -214,7 +226,9 @@ input:focus {
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
     getAuth,
@@ -222,17 +236,20 @@ import {
     signInWithEmailAndPassword,
     sendPasswordResetEmail,
     updateProfile
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+} from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 import {
     getFirestore,
     doc,
     setDoc,
     serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+} from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
 
 const firebaseConfig = {
-    apiKey: "AIzaSyCbexGiiPvGK5iznsPbri2cOd8cq1hN1Co",
+    apiKey: "AIzaSyCbexGiiPvGK5iznsPbri2cOd8cq1h1NCo",
     authDomain: "anil-water-tank-cleaning.firebaseapp.com",
     projectId: "anil-water-tank-cleaning",
     storageBucket: "anil-water-tank-cleaning.firebasestorage.app",
@@ -247,7 +264,19 @@ const db = getFirestore(app);
 
 let signupMode = false;
 
+
+/* HOME PAGE SELECTED LANGUAGE */
+
+const savedLanguage =
+    localStorage.getItem("websiteLanguage") || "mr";
+
+const language =
+    ["mr", "hi", "en"].includes(savedLanguage)
+    ? savedLanguage : "mr";
+
+
 const translations = {
+
     mr: {
         heading: "ग्राहक लॉगिन",
         subtitle: "Anil Jamadhade - Water Tank Cleaning Services",
@@ -284,7 +313,8 @@ const translations = {
             "auth/invalid-credential": "ईमेल किंवा पासवर्ड चुकीचा आहे.",
             "auth/user-not-found": "या ईमेलवर खाते सापडले नाही.",
             "auth/wrong-password": "पासवर्ड चुकीचा आहे.",
-            "auth/too-many-requests": "खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा प्रयत्न करा."
+            "auth/too-many-requests": "खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा प्रयत्न करा.",
+            "auth/network-request-failed": "इंटरनेट कनेक्शन तपासा."
         }
     },
 
@@ -324,7 +354,8 @@ const translations = {
             "auth/invalid-credential": "ईमेल या पासवर्ड गलत है।",
             "auth/user-not-found": "इस ईमेल पर खाता नहीं मिला।",
             "auth/wrong-password": "पासवर्ड गलत है।",
-            "auth/too-many-requests": "बहुत प्रयास हुए। थोड़ी देर बाद कोशिश करें।"
+            "auth/too-many-requests": "बहुत प्रयास हुए। थोड़ी देर बाद कोशिश करें।",
+            "auth/network-request-failed": "इंटरनेट कनेक्शन जांचें।"
         }
     },
 
@@ -364,173 +395,242 @@ const translations = {
             "auth/invalid-credential": "Incorrect email or password.",
             "auth/user-not-found": "No account found with this email.",
             "auth/wrong-password": "Incorrect password.",
-            "auth/too-many-requests": "Too many attempts. Please try again later."
+            "auth/too-many-requests": "Too many attempts. Please try again later.",
+            "auth/network-request-failed": "Please check your internet connection."
         }
     }
+
 };
 
-function applyLanguage() {
-    const lang = localStorage.getItem("websiteLanguage") || "mr";
-    const t = translations[lang] || translations.mr;
+const t = translations[language];
 
-    document.documentElement.lang = lang;
-    document.getElementById("language").value = lang;
+document.documentElement.lang = language;
+
+
+function applyLanguage() {
 
     document.getElementById("heading").textContent =
         signupMode ? t.create : t.heading;
 
-    document.getElementById("subtitle").textContent = t.subtitle;
-    document.getElementById("nameLabel").textContent = t.name;
-    document.getElementById("customerName").placeholder = t.namePlaceholder;
-    document.getElementById("mobileLabel").textContent = t.mobile;
-    document.getElementById("mobile").placeholder = t.mobilePlaceholder;
-    document.getElementById("emailLabel").textContent = t.email;
-    document.getElementById("email").placeholder = t.emailPlaceholder;
-    document.getElementById("passwordLabel").textContent = t.password;
-    document.getElementById("password").placeholder = t.passwordPlaceholder;
+    document.getElementById("subtitle").textContent =
+        t.subtitle;
+
+    document.getElementById("nameLabel").textContent =
+        t.name;
+
+    document.getElementById("customerName").placeholder =
+        t.namePlaceholder;
+
+    document.getElementById("mobileLabel").textContent =
+        t.mobile;
+
+    document.getElementById("mobile").placeholder =
+        t.mobilePlaceholder;
+
+    document.getElementById("emailLabel").textContent =
+        t.email;
+
+    document.getElementById("email").placeholder =
+        t.emailPlaceholder;
+
+    document.getElementById("passwordLabel").textContent =
+        t.password;
+
+    document.getElementById("password").placeholder =
+        t.passwordPlaceholder;
 
     document.getElementById("submitButton").textContent =
         signupMode ? t.create : t.login;
 
-    document.getElementById("forgotLink").textContent = t.forgot;
+    document.getElementById("forgotLink").textContent =
+        t.forgot;
+
     document.getElementById("accountText").textContent =
         signupMode ? t.existing : t.newCustomer;
 
     document.getElementById("modeLink").textContent =
         signupMode ? t.loginLink : t.createLink;
 
-    document.getElementById("backLink").textContent = t.back;
-    document.getElementById("footer").textContent = t.footer;
+    document.getElementById("backLink").textContent =
+        t.back;
+
+    document.getElementById("footer").textContent =
+        t.footer;
 
     document.getElementById("eyeButton").textContent =
         document.getElementById("password").type === "password"
         ? t.show : t.hide;
 }
 
-window.changeLanguage = function() {
-    const lang = document.getElementById("language").value;
-    localStorage.setItem("websiteLanguage", lang);
-    applyLanguage();
-};
 
 window.toggleMode = function() {
+
     signupMode = !signupMode;
 
-    document.getElementById("signupFields").classList.toggle("hidden", !signupMode);
-    document.getElementById("customerName").required = signupMode;
-    document.getElementById("mobile").required = signupMode;
+    document.getElementById("signupFields")
+        .classList.toggle("hidden", !signupMode);
+
+    document.getElementById("customerName").required =
+        signupMode;
+
+    document.getElementById("mobile").required =
+        signupMode;
 
     document.getElementById("message").textContent = "";
+
     applyLanguage();
 };
+
 
 window.togglePassword = function() {
+
     const password = document.getElementById("password");
-    password.type = password.type === "password" ? "text" : "password";
+
+    password.type =
+        password.type === "password" ? "text" : "password";
+
     applyLanguage();
 };
 
+
 window.forgotPassword = async function() {
-    const lang = localStorage.getItem("websiteLanguage") || "mr";
-    const t = translations[lang] || translations.mr;
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message");
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const message =
+        document.getElementById("message");
 
     if (!email) {
         message.textContent = t.enterEmail;
+        message.style.color = "red";
         return;
     }
 
     try {
+
         await sendPasswordResetEmail(auth, email);
+
         message.textContent = t.resetSent;
         message.style.color = "green";
+
     } catch (error) {
-        message.textContent = t.errors[error.code] || error.message;
+
+        message.textContent =
+            t.errors[error.code] || "Something went wrong.";
+
         message.style.color = "red";
     }
 };
 
-document.getElementById("authForm").addEventListener("submit", async function(e) {
+
+document.getElementById("authForm")
+.addEventListener("submit", async function(e) {
+
     e.preventDefault();
 
-    const lang = localStorage.getItem("websiteLanguage") || "mr";
-    const t = translations[lang] || translations.mr;
+    const name =
+        document.getElementById("customerName").value.trim();
 
-    const name = document.getElementById("customerName").value.trim();
-    const mobile = document.getElementById("mobile").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+    const mobile =
+        document.getElementById("mobile").value.trim();
 
-    const message = document.getElementById("message");
-    const submitButton = document.getElementById("submitButton");
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const message =
+        document.getElementById("message");
+
+    const submitButton =
+        document.getElementById("submitButton");
 
     message.textContent = "";
 
     if (signupMode && !name) {
         message.textContent = t.enterName;
+        message.style.color = "red";
         return;
     }
 
     if (signupMode && !/^[0-9]{10}$/.test(mobile)) {
         message.textContent = t.enterMobile;
+        message.style.color = "red";
         return;
     }
 
     if (!email) {
         message.textContent = t.enterEmail;
+        message.style.color = "red";
         return;
     }
 
     if (!password) {
         message.textContent = t.enterPassword;
+        message.style.color = "red";
         return;
     }
 
     submitButton.disabled = true;
 
     try {
+
         if (signupMode) {
-            const userCredential = await createUserWithEmailAndPassword(
-                auth, email, password
-            );
+
+            const userCredential =
+                await createUserWithEmailAndPassword(
+                    auth, email, password
+                );
 
             await updateProfile(userCredential.user, {
                 displayName: name
             });
 
-            await setDoc(doc(db, "users", userCredential.user.uid), {
-                uid: userCredential.user.uid,
-                username: name,
-                email: email,
-                mobile: mobile,
-                createdAt: serverTimestamp()
-            });
+            await setDoc(
+                doc(db, "users", userCredential.user.uid),
+                {
+                    uid: userCredential.user.uid,
+                    username: name,
+                    email: email,
+                    mobile: mobile,
+                    createdAt: serverTimestamp()
+                }
+            );
 
             message.style.color = "green";
             message.textContent = t.accountCreated;
 
         } else {
-            await signInWithEmailAndPassword(auth, email, password);
+
+            await signInWithEmailAndPassword(
+                auth, email, password
+            );
 
             message.style.color = "green";
             message.textContent = t.success;
         }
 
-        setTimeout(() => {
+        setTimeout(function() {
             window.location.href = "dashboard.html";
         }, 1200);
 
     } catch (error) {
+
         message.style.color = "red";
+
         message.textContent =
-            t.errors[error.code] || error.message;
+            t.errors[error.code] || "Something went wrong. Please try again.";
 
         submitButton.disabled = false;
     }
+
 });
 
+
 applyLanguage();
+
 </script>
 
 </body>
