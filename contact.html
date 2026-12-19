@@ -113,38 +113,38 @@ footer {
 
 <header>
     <h2>ANIL JAMADHADE</h2>
-    <a href="dashboard.html">Dashboard</a>
+    <a href="dashboard.html" id="dashboardBtn">Dashboard</a>
 </header>
 
 <section class="hero">
-    <h1>Contact Us</h1>
-    <p>We Are Ready To Serve You!</p>
+    <h1 id="heading">Contact Us</h1>
+    <p id="subtitle">We Are Ready To Serve You!</p>
 </section>
 
 <main class="container">
 
     <section class="contact-box">
-        <h2>Contact Information</h2>
-        <p><strong>Name:</strong> Anil Jamadhade</p>
-        <p><strong>Mobile:</strong> +91 7498442257</p>
-        <p><strong>Service Location:</strong> Pune, Hadapsar, Manjri</p>
-        <p><strong>Service:</strong> Water Tank Cleaning</p>
+        <h2 id="infoHeading">Contact Information</h2>
+        <p><strong id="nameLabel">Name:</strong> Anil Jamadhade</p>
+        <p><strong id="mobileLabel">Mobile:</strong> +91 7498442257</p>
+        <p><strong id="locationLabel">Service Location:</strong> Pune, Hadapsar, Manjri</p>
+        <p><strong id="serviceLabel">Service:</strong> Water Tank Cleaning</p>
     </section>
 
     <section class="contact-box">
-        <h2>Call Us</h2>
-        <p>Call us for water tank cleaning enquiries.</p>
-        <a class="btn call" href="tel:+917498442257">
+        <h2 id="callHeading">Call Us</h2>
+        <p id="callText">Call us for water tank cleaning enquiries.</p>
+        <a class="btn call" href="tel:+917498442257" id="callBtn">
             CALL NOW
         </a>
     </section>
 
     <section class="contact-box">
-        <h2>WhatsApp Us</h2>
-        <p>Contact us directly on WhatsApp.</p>
+        <h2 id="whatsappHeading">WhatsApp Us</h2>
+        <p id="whatsappText">Contact us directly on WhatsApp.</p>
         <a class="btn whatsapp"
         href="https://wa.me/917498442257"
-        target="_blank">
+        target="_blank" rel="noopener noreferrer" id="whatsappBtn">
             WHATSAPP NOW
         </a>
     </section>
@@ -152,8 +152,111 @@ footer {
 </main>
 
 <footer>
-    <p>© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES</p>
+    <p id="footerText">© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES</p>
 </footer>
+
+<script>
+const savedLanguage = localStorage.getItem("websiteLanguage") || "mr";
+
+const language = ["mr", "hi", "en"].includes(savedLanguage)
+    ? savedLanguage
+    : "mr";
+
+document.documentElement.lang = language;
+
+const translations = {
+    mr: {
+        dashboard: "डॅशबोर्ड",
+        heading: "संपर्क साधा",
+        subtitle: "आम्ही तुमच्या सेवेसाठी सदैव तयार आहोत!",
+        infoHeading: "संपर्क माहिती",
+        name: "नाव:",
+        mobile: "मोबाईल:",
+        location: "सेवा क्षेत्र:",
+        service: "सेवा:",
+        serviceName: "पाण्याच्या टाकीची स्वच्छता",
+        callHeading: "आम्हाला कॉल करा",
+        callText: "पाण्याच्या टाकीच्या स्वच्छतेसाठी चौकशी करण्याकरिता आम्हाला कॉल करा.",
+        callBtn: "आत्ताच कॉल करा",
+        whatsappHeading: "आम्हाला WhatsApp करा",
+        whatsappText: "आमच्याशी थेट WhatsApp वर संपर्क साधा.",
+        whatsappBtn: "आत्ताच WhatsApp करा",
+        footer: "© 2026 अनिल जामधाडे | पाण्याच्या टाकी स्वच्छता सेवा"
+    },
+
+    hi: {
+        dashboard: "डैशबोर्ड",
+        heading: "संपर्क करें",
+        subtitle: "हम आपकी सेवा के लिए हमेशा तैयार हैं!",
+        infoHeading: "संपर्क जानकारी",
+        name: "नाम:",
+        mobile: "मोबाइल:",
+        location: "सेवा क्षेत्र:",
+        service: "सेवा:",
+        serviceName: "पानी की टंकी की सफाई",
+        callHeading: "हमें कॉल करें",
+        callText: "पानी की टंकी की सफाई के बारे में जानकारी के लिए हमें कॉल करें।",
+        callBtn: "अभी कॉल करें",
+        whatsappHeading: "हमें WhatsApp करें",
+        whatsappText: "हमसे सीधे WhatsApp पर संपर्क करें।",
+        whatsappBtn: "अभी WhatsApp करें",
+        footer: "© 2026 अनिल जमधाडे | पानी की टंकी सफाई सेवा"
+    },
+
+    en: {
+        dashboard: "Dashboard",
+        heading: "Contact Us",
+        subtitle: "We Are Ready To Serve You!",
+        infoHeading: "Contact Information",
+        name: "Name:",
+        mobile: "Mobile:",
+        location: "Service Location:",
+        service: "Service:",
+        serviceName: "Water Tank Cleaning",
+        callHeading: "Call Us",
+        callText: "Call us for water tank cleaning enquiries.",
+        callBtn: "CALL NOW",
+        whatsappHeading: "WhatsApp Us",
+        whatsappText: "Contact us directly on WhatsApp.",
+        whatsappBtn: "WHATSAPP NOW",
+        footer: "© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES"
+    }
+};
+
+const t = translations[language];
+
+document.getElementById("dashboardBtn").textContent = t.dashboard;
+document.getElementById("heading").textContent = t.heading;
+document.getElementById("subtitle").textContent = t.subtitle;
+document.getElementById("infoHeading").textContent = t.infoHeading;
+
+document.getElementById("nameLabel").textContent = t.name;
+document.getElementById("mobileLabel").textContent = t.mobile;
+document.getElementById("locationLabel").textContent = t.location;
+document.getElementById("serviceLabel").textContent = t.service;
+
+document.getElementById("nameLabel").parentElement.lastChild.textContent =
+    " Anil Jamadhade";
+
+document.getElementById("mobileLabel").parentElement.lastChild.textContent =
+    " +91 7498442257";
+
+document.getElementById("locationLabel").parentElement.lastChild.textContent =
+    " Pune, Hadapsar, Manjri";
+
+document.getElementById("serviceLabel").parentElement.lastChild.textContent =
+    " " + t.serviceName;
+
+document.getElementById("callHeading").textContent = t.callHeading;
+document.getElementById("callText").textContent = t.callText;
+document.getElementById("callBtn").textContent = t.callBtn;
+
+document.getElementById("whatsappHeading").textContent = t.whatsappHeading;
+document.getElementById("whatsappText").textContent = t.whatsappText;
+document.getElementById("whatsappBtn").textContent = t.whatsappBtn;
+
+document.getElementById("footerText").textContent = t.footer;
+</script>
 
 </body>
 </html>
