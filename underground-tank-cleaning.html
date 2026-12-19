@@ -114,12 +114,12 @@ footer {
 
 <header>
     <h2>ANIL JAMADHADE</h2>
-    <a href="dashboard.html">Back to Dashboard</a>
+    <a href="dashboard.html" id="backButton">Back to Dashboard</a>
 </header>
 
 <section class="hero">
-    <h1>Underground Tank Cleaning</h1>
-    <p>Clean Water. Healthy Life.</p>
+    <h1 id="pageTitle">Underground Tank Cleaning</h1>
+    <p id="tagline">Clean Water. Healthy Life.</p>
 </section>
 
 <main class="container">
@@ -129,8 +129,8 @@ footer {
     alt="Underground water tank cleaning">
 
     <section class="section">
-        <h2>About Our Service</h2>
-        <p>
+        <h2 id="aboutTitle">About Our Service</h2>
+        <p id="aboutText">
             We provide underground water tank cleaning services
             to help maintain clean and hygienic water storage.
             Our cleaning process focuses on removing dirt,
@@ -139,8 +139,8 @@ footer {
     </section>
 
     <section class="section">
-        <h2>Our Cleaning Process</h2>
-        <ul>
+        <h2 id="processTitle">Our Cleaning Process</h2>
+        <ul id="processList">
             <li>Underground tank inspection</li>
             <li>Removal of remaining water</li>
             <li>Removal of sludge and dirt</li>
@@ -150,8 +150,8 @@ footer {
     </section>
 
     <section class="section">
-        <h2>Benefits of Underground Tank Cleaning</h2>
-        <ul>
+        <h2 id="benefitsTitle">Benefits of Underground Tank Cleaning</h2>
+        <ul id="benefitsList">
             <li>Helps remove accumulated dirt and sludge</li>
             <li>Maintains a cleaner water storage area</li>
             <li>Supports better water hygiene</li>
@@ -162,8 +162,109 @@ footer {
 </main>
 
 <footer>
-    <p>© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES</p>
+    <p id="footerText">© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES</p>
 </footer>
+
+<script>
+const savedLanguage = localStorage.getItem("websiteLanguage") || "mr";
+
+const language = ["mr", "hi", "en"].includes(savedLanguage)
+    ? savedLanguage
+    : "mr";
+
+const translations = {
+    mr: {
+        back: "डॅशबोर्डवर परत जा",
+        title: "अंडरग्राउंड टँक क्लिनिंग",
+        tagline: "स्वच्छ पाणी. निरोगी जीवन.",
+        aboutTitle: "आमच्या सेवेबद्दल",
+        aboutText: "पाण्याची टाकी स्वच्छ आणि आरोग्यदायी ठेवण्यासाठी आम्ही अंडरग्राउंड वॉटर टँक क्लिनिंग सेवा देतो. आमच्या स्वच्छता प्रक्रियेमध्ये टाकीतील माती, गाळ आणि अनावश्यक साचलेली घाण काढली जाते.",
+        processTitle: "आमची स्वच्छता प्रक्रिया",
+        process: [
+            "अंडरग्राउंड टाकीची तपासणी",
+            "उरलेले पाणी काढणे",
+            "गाळ आणि माती काढणे",
+            "टाकीच्या भिंती आणि तळ स्वच्छ करणे",
+            "अंतिम स्वच्छता आणि तपासणी"
+        ],
+        benefitsTitle: "अंडरग्राउंड टँक क्लिनिंगचे फायदे",
+        benefits: [
+            "साचलेली माती आणि गाळ काढण्यास मदत",
+            "पाणी साठवण्याची जागा स्वच्छ ठेवण्यास मदत",
+            "पाण्याची स्वच्छता राखण्यास मदत",
+            "टाकीची नियमित देखभाल करण्यास मदत"
+        ],
+        footer: "© 2026 ANIL JAMADHADE | वॉटर टँक क्लिनिंग सेवा"
+    },
+
+    hi: {
+        back: "डैशबोर्ड पर वापस जाएं",
+        title: "अंडरग्राउंड टैंक क्लीनिंग",
+        tagline: "स्वच्छ पानी। स्वस्थ जीवन।",
+        aboutTitle: "हमारी सेवा के बारे में",
+        aboutText: "पानी की टंकी को साफ और स्वच्छ बनाए रखने के लिए हम अंडरग्राउंड वाटर टैंक क्लीनिंग सेवा प्रदान करते हैं। हमारी सफाई प्रक्रिया में टंकी की मिट्टी, गाद और जमा हुई गंदगी को हटाया जाता है।",
+        processTitle: "हमारी सफाई प्रक्रिया",
+        process: [
+            "अंडरग्राउंड टंकी का निरीक्षण",
+            "बचा हुआ पानी निकालना",
+            "गाद और मिट्टी हटाना",
+            "टंकी की दीवारों और फर्श की सफाई",
+            "अंतिम सफाई और निरीक्षण"
+        ],
+        benefitsTitle: "अंडरग्राउंड टैंक क्लीनिंग के फायदे",
+        benefits: [
+            "जमी हुई मिट्टी और गाद हटाने में मदद",
+            "पानी रखने की जगह को साफ रखने में मदद",
+            "पानी की स्वच्छता बनाए रखने में मदद",
+            "टंकी का नियमित रखरखाव करने में मदद"
+        ],
+        footer: "© 2026 ANIL JAMADHADE | वाटर टैंक क्लीनिंग सेवा"
+    },
+
+    en: {
+        back: "Back to Dashboard",
+        title: "Underground Tank Cleaning",
+        tagline: "Clean Water. Healthy Life.",
+        aboutTitle: "About Our Service",
+        aboutText: "We provide underground water tank cleaning services to help maintain clean and hygienic water storage. Our cleaning process focuses on removing dirt, sludge and unwanted deposits from the tank.",
+        processTitle: "Our Cleaning Process",
+        process: [
+            "Underground tank inspection",
+            "Removal of remaining water",
+            "Removal of sludge and dirt",
+            "Cleaning of tank walls and floor",
+            "Final cleaning and inspection"
+        ],
+        benefitsTitle: "Benefits of Underground Tank Cleaning",
+        benefits: [
+            "Helps remove accumulated dirt and sludge",
+            "Maintains a cleaner water storage area",
+            "Supports better water hygiene",
+            "Helps maintain the tank regularly"
+        ],
+        footer: "© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES"
+    }
+};
+
+const t = translations[language];
+
+document.documentElement.lang = language;
+
+document.getElementById("backButton").textContent = t.back;
+document.getElementById("pageTitle").textContent = t.title;
+document.getElementById("tagline").textContent = t.tagline;
+document.getElementById("aboutTitle").textContent = t.aboutTitle;
+document.getElementById("aboutText").textContent = t.aboutText;
+document.getElementById("processTitle").textContent = t.processTitle;
+document.getElementById("benefitsTitle").textContent = t.benefitsTitle;
+document.getElementById("footerText").textContent = t.footer;
+
+document.getElementById("processList").innerHTML =
+    t.process.map(item => `<li>${item}</li>`).join("");
+
+document.getElementById("benefitsList").innerHTML =
+    t.benefits.map(item => `<li>${item}</li>`).join("");
+</script>
 
 </body>
 </html>
