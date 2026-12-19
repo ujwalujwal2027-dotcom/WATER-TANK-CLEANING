@@ -114,12 +114,12 @@ footer {
 
 <header>
     <h2>ANIL JAMADHADE</h2>
-    <a href="dashboard.html">Back to Dashboard</a>
+    <a href="dashboard.html" id="backButton">Back to Dashboard</a>
 </header>
 
 <section class="hero">
-    <h1>Water Tank Cleaning Services</h1>
-    <p>Clean Water. Healthy Life.</p>
+    <h1 id="pageTitle">Water Tank Cleaning Services</h1>
+    <p id="tagline">Clean Water. Healthy Life.</p>
 </section>
 
 <main class="container">
@@ -129,8 +129,8 @@ footer {
     alt="Water tank cleaning service">
 
     <section class="section">
-        <h2>About Our Service</h2>
-        <p>
+        <h2 id="aboutTitle">About Our Service</h2>
+        <p id="aboutText">
             We provide water tank cleaning services to help maintain
             a clean and hygienic water storage environment.
             Regular tank cleaning helps remove dirt, sediment
@@ -139,8 +139,8 @@ footer {
     </section>
 
     <section class="section">
-        <h2>Our Cleaning Process</h2>
-        <ul>
+        <h2 id="processTitle">Our Cleaning Process</h2>
+        <ul id="processList">
             <li>Water tank inspection</li>
             <li>Removal of remaining water</li>
             <li>Cleaning of tank walls and floor</li>
@@ -150,8 +150,8 @@ footer {
     </section>
 
     <section class="section">
-        <h2>Benefits of Water Tank Cleaning</h2>
-        <ul>
+        <h2 id="benefitsTitle">Benefits of Water Tank Cleaning</h2>
+        <ul id="benefitsList">
             <li>Helps maintain a clean water storage tank</li>
             <li>Removes accumulated dirt and sediment</li>
             <li>Supports better water hygiene</li>
@@ -162,8 +162,109 @@ footer {
 </main>
 
 <footer>
-    <p>© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES</p>
+    <p id="footerText">© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES</p>
 </footer>
+
+<script>
+const savedLanguage = localStorage.getItem("websiteLanguage") || "mr";
+
+const language = ["mr", "hi", "en"].includes(savedLanguage)
+    ? savedLanguage
+    : "mr";
+
+const translations = {
+    mr: {
+        back: "डॅशबोर्डवर परत जा",
+        title: "वॉटर टँक क्लिनिंग सेवा",
+        tagline: "स्वच्छ पाणी. निरोगी जीवन.",
+        aboutTitle: "आमच्या सेवेबद्दल",
+        aboutText: "पाण्याची टाकी स्वच्छ आणि आरोग्यदायी ठेवण्यासाठी आम्ही वॉटर टँक क्लिनिंग सेवा देतो. नियमित टाकी स्वच्छ केल्यामुळे माती, गाळ आणि अनावश्यक साचलेली घाण काढण्यास मदत होते.",
+        processTitle: "आमची स्वच्छता प्रक्रिया",
+        process: [
+            "पाण्याच्या टाकीची तपासणी",
+            "उरलेले पाणी काढणे",
+            "टाकीच्या भिंती आणि तळ स्वच्छ करणे",
+            "माती आणि गाळ काढणे",
+            "अंतिम स्वच्छता आणि तपासणी"
+        ],
+        benefitsTitle: "वॉटर टँक क्लिनिंगचे फायदे",
+        benefits: [
+            "पाण्याची टाकी स्वच्छ ठेवण्यास मदत",
+            "साचलेली माती आणि गाळ काढण्यास मदत",
+            "पाण्याची स्वच्छता राखण्यास मदत",
+            "टाकीची नियमित देखभाल करण्यास मदत"
+        ],
+        footer: "© 2026 ANIL JAMADHADE | वॉटर टँक क्लिनिंग सेवा"
+    },
+
+    hi: {
+        back: "डैशबोर्ड पर वापस जाएं",
+        title: "वाटर टैंक क्लीनिंग सेवा",
+        tagline: "स्वच्छ पानी। स्वस्थ जीवन।",
+        aboutTitle: "हमारी सेवा के बारे में",
+        aboutText: "पानी की टंकी को साफ और स्वच्छ बनाए रखने के लिए हम वाटर टैंक क्लीनिंग सेवा प्रदान करते हैं। नियमित टंकी की सफाई से मिट्टी, गाद और जमा हुई गंदगी हटाने में मदद मिलती है।",
+        processTitle: "हमारी सफाई प्रक्रिया",
+        process: [
+            "पानी की टंकी का निरीक्षण",
+            "बचा हुआ पानी निकालना",
+            "टंकी की दीवारों और फर्श की सफाई",
+            "मिट्टी और गाद हटाना",
+            "अंतिम सफाई और निरीक्षण"
+        ],
+        benefitsTitle: "वाटर टैंक क्लीनिंग के फायदे",
+        benefits: [
+            "पानी की टंकी को साफ रखने में मदद",
+            "जमी हुई मिट्टी और गाद हटाने में मदद",
+            "पानी की स्वच्छता बनाए रखने में मदद",
+            "टंकी का नियमित रखरखाव करने में मदद"
+        ],
+        footer: "© 2026 ANIL JAMADHADE | वाटर टैंक क्लीनिंग सेवा"
+    },
+
+    en: {
+        back: "Back to Dashboard",
+        title: "Water Tank Cleaning Services",
+        tagline: "Clean Water. Healthy Life.",
+        aboutTitle: "About Our Service",
+        aboutText: "We provide water tank cleaning services to help maintain a clean and hygienic water storage environment. Regular tank cleaning helps remove dirt, sediment and unwanted deposits.",
+        processTitle: "Our Cleaning Process",
+        process: [
+            "Water tank inspection",
+            "Removal of remaining water",
+            "Cleaning of tank walls and floor",
+            "Removal of dirt and sediment",
+            "Final cleaning and inspection"
+        ],
+        benefitsTitle: "Benefits of Water Tank Cleaning",
+        benefits: [
+            "Helps maintain a clean water storage tank",
+            "Removes accumulated dirt and sediment",
+            "Supports better water hygiene",
+            "Helps maintain the tank regularly"
+        ],
+        footer: "© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES"
+    }
+};
+
+const t = translations[language];
+
+document.documentElement.lang = language;
+
+document.getElementById("backButton").textContent = t.back;
+document.getElementById("pageTitle").textContent = t.title;
+document.getElementById("tagline").textContent = t.tagline;
+document.getElementById("aboutTitle").textContent = t.aboutTitle;
+document.getElementById("aboutText").textContent = t.aboutText;
+document.getElementById("processTitle").textContent = t.processTitle;
+document.getElementById("benefitsTitle").textContent = t.benefitsTitle;
+document.getElementById("footerText").textContent = t.footer;
+
+document.getElementById("processList").innerHTML =
+    t.process.map(item => `<li>${item}</li>`).join("");
+
+document.getElementById("benefitsList").innerHTML =
+    t.benefits.map(item => `<li>${item}</li>`).join("");
+</script>
 
 </body>
 </html>
