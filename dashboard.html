@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -196,24 +196,24 @@ footer {
         💧 ANIL <span>JAMADHADE</span>
     </div>
 
-    <a href="login.html" class="logout">
-        LOGOUT
+    <a href="login.html" class="logout" id="logout">
+        लॉगआउट
     </a>
 </header>
 
 <section class="welcome">
-    <h1>Welcome to Dashboard!</h1>
+    <h1 id="welcomeTitle">डॅशबोर्डमध्ये स्वागत आहे!</h1>
 
-    <p>
+    <p id="welcomeText">
         ANIL JAMADHADE WATER TANK CLEANING SERVICES
         <br>
-        Clean Water. Healthy Life.
+        स्वच्छ पाणी. निरोगी जीवन.
     </p>
 </section>
 
 <section class="services">
 
-    <h2>Our Cleaning Services</h2>
+    <h2 id="servicesTitle">आमच्या स्वच्छता सेवा</h2>
 
     <div class="service-grid">
 
@@ -223,15 +223,15 @@ footer {
             alt="Water Tank Cleaning">
 
             <div class="card-content">
-                <h3>Water Tank Cleaning</h3>
+                <h3 id="service1Title">पाण्याच्या टाकीची स्वच्छता</h3>
 
-                <p>
-                    Professional water tank cleaning
-                    for clean and healthy water.
+                <p id="service1Text">
+                    स्वच्छ आणि निरोगी पाण्यासाठी
+                    व्यावसायिक टाकी स्वच्छता सेवा.
                 </p>
 
-                <a href="water-tank-cleaning.html">
-                    View Details →
+                <a href="water-tank-cleaning.html" id="details1">
+                    माहिती पहा →
                 </a>
             </div>
         </div>
@@ -242,15 +242,15 @@ footer {
             alt="Underground Tank Cleaning">
 
             <div class="card-content">
-                <h3>Underground Tank Cleaning</h3>
+                <h3 id="service2Title">जमिनीखालील टाकीची स्वच्छता</h3>
 
-                <p>
-                    Complete cleaning service for
-                    underground water storage tanks.
+                <p id="service2Text">
+                    जमिनीखालील पाण्याच्या साठवण टाक्यांची
+                    संपूर्ण स्वच्छता सेवा.
                 </p>
 
-                <a href="underground-tank-cleaning.html">
-                    View Details →
+                <a href="underground-tank-cleaning.html" id="details2">
+                    माहिती पहा →
                 </a>
             </div>
         </div>
@@ -261,15 +261,15 @@ footer {
             alt="Overhead Tank Cleaning">
 
             <div class="card-content">
-                <h3>Overhead Tank Cleaning</h3>
+                <h3 id="service3Title">छतावरील टाकीची स्वच्छता</h3>
 
-                <p>
-                    Professional overhead water tank
-                    cleaning service.
+                <p id="service3Text">
+                    छतावरील पाण्याच्या टाकीची
+                    व्यावसायिक स्वच्छता सेवा.
                 </p>
 
-                <a href="overhead-tank-cleaning.html">
-                    View Details →
+                <a href="overhead-tank-cleaning.html" id="details3">
+                    माहिती पहा →
                 </a>
             </div>
         </div>
@@ -278,28 +278,125 @@ footer {
 </section>
 
 <section class="contact">
-    <h2>Need Our Services?</h2>
+    <h2 id="contactTitle">आमच्या सेवेची गरज आहे?</h2>
 
-    <p>
-        Contact ANIL JAMADHADE
+    <p id="contactText">
+        ANIL JAMADHADE शी संपर्क साधा
         <br>
-        Clean Water. Healthy Life.
+        स्वच्छ पाणी. निरोगी जीवन.
     </p>
 
     <br>
 
-    <a href="contact.html">Contact Us →</a>
+    <a href="contact.html" id="contactButton">संपर्क करा →</a>
     <br><br>
-<a href="prices.html">Fees & Charges →</a>
+    <a href="prices.html" id="priceButton">शुल्क आणि दर →</a>
 </section>
 
-<footer>
+<footer id="footer">
     © 2026 ANIL JAMADHADE
     <br><br>
     WATER TANK CLEANING SERVICES
     <br>
-    All Rights Reserved.
+    सर्व हक्क राखीव.
 </footer>
+
+<script>
+const language = localStorage.getItem("websiteLanguage") || "mr";
+
+const translations = {
+    mr: {
+        logout: "लॉगआउट",
+        welcome: "डॅशबोर्डमध्ये स्वागत आहे!",
+        slogan: "स्वच्छ पाणी. निरोगी जीवन.",
+        services: "आमच्या स्वच्छता सेवा",
+        s1: "पाण्याच्या टाकीची स्वच्छता",
+        p1: "स्वच्छ आणि निरोगी पाण्यासाठी व्यावसायिक टाकी स्वच्छता सेवा.",
+        s2: "जमिनीखालील टाकीची स्वच्छता",
+        p2: "जमिनीखालील पाण्याच्या साठवण टाक्यांची संपूर्ण स्वच्छता सेवा.",
+        s3: "छतावरील टाकीची स्वच्छता",
+        p3: "छतावरील पाण्याच्या टाकीची व्यावसायिक स्वच्छता सेवा.",
+        details: "माहिती पहा →",
+        contact: "आमच्या सेवेची गरज आहे?",
+        contactText: "ANIL JAMADHADE शी संपर्क साधा",
+        contactButton: "संपर्क करा →",
+        price: "शुल्क आणि दर →",
+        rights: "सर्व हक्क राखीव."
+    },
+
+    hi: {
+        logout: "लॉगआउट",
+        welcome: "डैशबोर्ड में आपका स्वागत है!",
+        slogan: "स्वच्छ पानी। स्वस्थ जीवन।",
+        services: "हमारी सफाई सेवाएं",
+        s1: "पानी की टंकी की सफाई",
+        p1: "स्वच्छ और स्वस्थ पानी के लिए पेशेवर टंकी सफाई सेवा।",
+        s2: "भूमिगत टंकी की सफाई",
+        p2: "भूमिगत पानी की टंकियों की संपूर्ण सफाई सेवा।",
+        s3: "छत पर स्थित टंकी की सफाई",
+        p3: "छत पर स्थित पानी की टंकी की पेशेवर सफाई सेवा।",
+        details: "जानकारी देखें →",
+        contact: "क्या आपको हमारी सेवा चाहिए?",
+        contactText: "ANIL JAMADHADE से संपर्क करें",
+        contactButton: "संपर्क करें →",
+        price: "शुल्क और कीमतें →",
+        rights: "सर्वाधिकार सुरक्षित।"
+    },
+
+    en: {
+        logout: "LOGOUT",
+        welcome: "Welcome to Dashboard!",
+        slogan: "Clean Water. Healthy Life.",
+        services: "Our Cleaning Services",
+        s1: "Water Tank Cleaning",
+        p1: "Professional water tank cleaning for clean and healthy water.",
+        s2: "Underground Tank Cleaning",
+        p2: "Complete cleaning service for underground water storage tanks.",
+        s3: "Overhead Tank Cleaning",
+        p3: "Professional overhead water tank cleaning service.",
+        details: "View Details →",
+        contact: "Need Our Services?",
+        contactText: "Contact ANIL JAMADHADE",
+        contactButton: "Contact Us →",
+        price: "Fees & Charges →",
+        rights: "All Rights Reserved."
+    }
+};
+
+const t = translations[language] || translations.mr;
+
+document.documentElement.lang = language;
+
+document.getElementById("logout").textContent = t.logout;
+document.getElementById("welcomeTitle").textContent = t.welcome;
+document.getElementById("welcomeText").innerHTML =
+    "ANIL JAMADHADE WATER TANK CLEANING SERVICES<br>" + t.slogan;
+
+document.getElementById("servicesTitle").textContent = t.services;
+
+document.getElementById("service1Title").textContent = t.s1;
+document.getElementById("service1Text").textContent = t.p1;
+document.getElementById("details1").textContent = t.details;
+
+document.getElementById("service2Title").textContent = t.s2;
+document.getElementById("service2Text").textContent = t.p2;
+document.getElementById("details2").textContent = t.details;
+
+document.getElementById("service3Title").textContent = t.s3;
+document.getElementById("service3Text").textContent = t.p3;
+document.getElementById("details3").textContent = t.details;
+
+document.getElementById("contactTitle").textContent = t.contact;
+document.getElementById("contactText").innerHTML =
+    t.contactText + "<br>" + t.slogan;
+
+document.getElementById("contactButton").textContent = t.contactButton;
+document.getElementById("priceButton").textContent = t.price;
+
+document.getElementById("footer").innerHTML =
+    "© 2026 ANIL JAMADHADE<br><br>" +
+    "WATER TANK CLEANING SERVICES<br>" + t.rights;
+</script>
 
 </body>
 </html>
