@@ -4,11 +4,11 @@
   "display": "standalone",
   "name": "ANIL JAMADHADE WATER TANK CLEANING",
   "orientation": "any",
-  "scope": "/",
+  "scope": "/WATER-TANK-CLEANING/",
   "short_name": "ANIL CLEANING",
-  "start_url": "/",
+  "start_url": "/WATER-TANK-CLEANING/",
   "theme_color": "#06182b",
-  "id": "/",
+  "id": "/WATER-TANK-CLEANING/",
   "description": "Anil Jamadhade Water Tank Cleaning Services – Overhead Tank and Underground Tank Cleaning in Pune Hadapsar Manjari."
 ,
 "icons": [
