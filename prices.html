@@ -6,114 +6,100 @@
 <title>Fees & Charges | Anil Jamadhade</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#f1f5f9;
+color:#1e293b;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+header{
+background:#06182b;
+color:white;
+padding:22px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
-header {
-    background: #06182b;
-    color: white;
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+header a{
+color:white;
+text-decoration:none;
+background:#0ea5e9;
+padding:10px 18px;
+border-radius:6px;
 }
 
-header a {
-    color: white;
-    text-decoration: none;
-    background: #0ea5e9;
-    padding: 10px 18px;
-    border-radius: 6px;
+.hero{
+background:#0b2945;
+color:white;
+text-align:center;
+padding:55px 20px;
 }
 
-.hero {
-    background: #0b2945;
-    color: white;
-    text-align: center;
-    padding: 55px 20px;
+.hero h1{font-size:34px;margin-bottom:12px}
+
+.container{
+max-width:900px;
+margin:35px auto;
+padding:0 18px;
 }
 
-.hero h1 {
-    font-size: 34px;
-    margin-bottom: 12px;
+.price-card{
+background:white;
+padding:25px;
+margin-bottom:22px;
+border-radius:12px;
+box-shadow:0 3px 12px rgba(0,0,0,.07);
+border-left:5px solid #0ea5e9;
 }
 
-.container {
-    max-width: 900px;
-    margin: 35px auto;
-    padding: 0 18px;
+.price-card h2{
+color:#075985;
+margin-bottom:12px;
+font-size:21px;
 }
 
-.price-card {
-    background: white;
-    padding: 25px;
-    margin-bottom: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-    border-left: 5px solid #0ea5e9;
+.capacity{color:#64748b;margin-bottom:15px}
+
+.price{
+color:#15803d;
+font-size:30px;
+font-weight:bold;
 }
 
-.price-card h2 {
-    color: #075985;
-    margin-bottom: 12px;
-    font-size: 21px;
+.note{
+background:#e0f2fe;
+padding:20px;
+border-radius:10px;
+line-height:1.7;
+margin-top:25px;
 }
 
-.capacity {
-    color: #64748b;
-    margin-bottom: 15px;
+.contact{
+display:block;
+background:#16a34a;
+color:white;
+text-decoration:none;
+text-align:center;
+padding:15px;
+border-radius:8px;
+margin-top:25px;
+font-weight:bold;
 }
 
-.price {
-    color: #15803d;
-    font-size: 30px;
-    font-weight: bold;
+footer{
+background:#06182b;
+color:white;
+text-align:center;
+padding:22px;
+margin-top:40px;
 }
 
-.note {
-    background: #e0f2fe;
-    padding: 20px;
-    border-radius: 10px;
-    line-height: 1.7;
-    margin-top: 25px;
-}
-
-.contact {
-    display: block;
-    background: #16a34a;
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    padding: 15px;
-    border-radius: 8px;
-    margin-top: 25px;
-    font-weight: bold;
-}
-
-footer {
-    background: #06182b;
-    color: white;
-    text-align: center;
-    padding: 22px;
-    margin-top: 40px;
-}
-
-@media(max-width:600px) {
-    header {
-        padding: 18px;
-    }
-    .hero h1 {
-        font-size: 28px;
-    }
+@media(max-width:600px){
+header{padding:18px}
+.hero h1{font-size:28px}
 }
 </style>
 </head>
@@ -121,52 +107,113 @@ footer {
 <body>
 
 <header>
-    <h2>ANIL JAMADHADE</h2>
-    <a href="dashboard.html">Dashboard</a>
+<h2>ANIL JAMADHADE</h2>
+<a href="dashboard.html" id="dashboard">Dashboard</a>
 </header>
 
 <section class="hero">
-    <h1>Fees & Charges</h1>
-    <p>Affordable Water Tank Cleaning Services</p>
+<h1 id="heading">Fees & Charges</h1>
+<p id="subtitle">Affordable Water Tank Cleaning Services</p>
 </section>
 
 <main class="container">
 
-    <div class="price-card">
-        <h2>Water Tank Cleaning</h2>
-        <p class="capacity">Capacity: 1,000 Liters</p>
-        <p class="price">₹350</p>
-    </div>
+<div class="price-card">
+<h2 id="service1">Water Tank Cleaning</h2>
+<p class="capacity" id="capacity1">Capacity: 1,000 Liters</p>
+<p class="price">₹350</p>
+</div>
 
-    <div class="price-card">
-        <h2>Underground Tank Cleaning</h2>
-        <p class="capacity">Capacity: 5,000 Liters</p>
-        <p class="price">₹800</p>
-    </div>
+<div class="price-card">
+<h2 id="service2">Underground Tank Cleaning</h2>
+<p class="capacity" id="capacity2">Capacity: 5,000 Liters</p>
+<p class="price">₹800</p>
+</div>
 
-    <div class="price-card">
-        <h2>Overhead Tank Cleaning</h2>
-        <p class="capacity">Capacity: 1,000 Liters</p>
-        <p class="price">₹350</p>
-    </div>
+<div class="price-card">
+<h2 id="service3">Overhead Tank Cleaning</h2>
+<p class="capacity" id="capacity3">Capacity: 1,000 Liters</p>
+<p class="price">₹350</p>
+</div>
 
-    <div class="note">
-        <strong>Note:</strong>
-        Above prices are based on the mentioned tank capacity.
-        Charges may vary for larger tanks or additional work.
-    </div>
+<div class="note">
+<strong id="noteTitle">Note:</strong>
+<span id="noteText">Above prices are based on the mentioned tank capacity. Charges may vary for larger tanks or additional work.</span>
+</div>
 
-    <a class="contact"
-       href="https://wa.me/917498442257"
-       target="_blank">
-       BOOK YOUR SERVICE ON WHATSAPP
-    </a>
+<a class="contact"
+href="https://wa.me/917498442257"
+target="_blank"
+id="book">
+BOOK YOUR SERVICE ON WHATSAPP
+</a>
 
 </main>
 
 <footer>
-    <p>© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES</p>
+<p id="footerText">© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES</p>
 </footer>
+
+<script>
+const language = localStorage.getItem("websiteLanguage") || "mr";
+
+const translations = {
+mr:{
+dashboard:"डॅशबोर्ड",
+heading:"दर आणि शुल्क",
+subtitle:"परवडणाऱ्या दरात वॉटर टँक क्लीनिंग सेवा",
+service1:"पाण्याची टाकी स्वच्छ करणे",
+capacity1:"क्षमता: 1,000 लिटर",
+service2:"भूमिगत टाकी स्वच्छ करणे",
+capacity2:"क्षमता: 5,000 लिटर",
+service3:"ओव्हरहेड टाकी स्वच्छ करणे",
+capacity3:"क्षमता: 1,000 लिटर",
+noteTitle:"टीप: ",
+noteText:"वरील दर दिलेल्या टाकीच्या क्षमतेनुसार आहेत. मोठ्या टाकीसाठी किंवा अतिरिक्त कामासाठी शुल्क बदलू शकते.",
+book:"व्हॉट्सॲपवर सेवा बुक करा",
+footer:"© 2026 ANIL JAMADHADE | वॉटर टँक क्लीनिंग सेवा"
+},
+hi:{
+dashboard:"डैशबोर्ड",
+heading:"शुल्क और कीमतें",
+subtitle:"किफायती दरों पर पानी की टंकी की सफाई सेवा",
+service1:"पानी की टंकी की सफाई",
+capacity1:"क्षमता: 1,000 लीटर",
+service2:"भूमिगत टंकी की सफाई",
+capacity2:"क्षमता: 5,000 लीटर",
+service3:"छत पर लगी टंकी की सफाई",
+capacity3:"क्षमता: 1,000 लीटर",
+noteTitle:"नोट: ",
+noteText:"ऊपर दिए गए शुल्क बताई गई टंकी की क्षमता के अनुसार हैं। बड़ी टंकी या अतिरिक्त काम के लिए शुल्क बदल सकता है।",
+book:"व्हाट्सऐप पर सेवा बुक करें",
+footer:"© 2026 ANIL JAMADHADE | वॉटर टैंक क्लीनिंग सेवा"
+},
+en:{
+dashboard:"Dashboard",
+heading:"Fees & Charges",
+subtitle:"Affordable Water Tank Cleaning Services",
+service1:"Water Tank Cleaning",
+capacity1:"Capacity: 1,000 Liters",
+service2:"Underground Tank Cleaning",
+capacity2:"Capacity: 5,000 Liters",
+service3:"Overhead Tank Cleaning",
+capacity3:"Capacity: 1,000 Liters",
+noteTitle:"Note: ",
+noteText:"Above prices are based on the mentioned tank capacity. Charges may vary for larger tanks or additional work.",
+book:"BOOK YOUR SERVICE ON WHATSAPP",
+footer:"© 2026 ANIL JAMADHADE | WATER TANK CLEANING SERVICES"
+}
+};
+
+const selected = translations[language] || translations.mr;
+
+Object.keys(selected).forEach(key=>{
+const element=document.getElementById(key);
+if(element) element.textContent=selected[key];
+});
+
+document.documentElement.lang=language;
+</script>
 
 </body>
 </html>
