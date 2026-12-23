@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -6,223 +7,459 @@
 <title>Login | Anil Jamadhade</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+ overflow-y:auto;
+ background:linear-gradient(135deg,#03152e,#075985,#0891b2);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:30px 15px;
+ color:#334155;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#06182b,#075985,#0891b2);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+/* BACKGROUND */
+.scene{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 50% 45%,#1686bd55,transparent 55%),
+ linear-gradient(135deg,#06182b,#075985,#0891b2);
 }
 
-.login-container {
-    background: white;
-    width: 100%;
-    max-width: 420px;
-    padding: 30px;
-    border-radius: 18px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+.light{
+ position:absolute;
+ width:450px;
+ height:450px;
+ border-radius:50%;
+ background:#38bdf8;
+ filter:blur(130px);
+ opacity:.17;
+ left:35%;
+ top:25%;
 }
 
-h2 {
-    text-align: center;
-    color: #075985;
-    margin-bottom: 8px;
+.stars{
+ position:absolute;
+ inset:0;
+ background-image:
+ radial-gradient(2px 2px at 15% 20%,#fff 50%,transparent 100%),
+ radial-gradient(2px 2px at 75% 25%,#fff 50%,transparent 100%),
+ radial-gradient(2px 2px at 85% 75%,#fff 50%,transparent 100%),
+ radial-gradient(2px 2px at 25% 80%,#fff 50%,transparent 100%);
+ opacity:.45;
 }
 
-.subtitle {
-    text-align: center;
-    color: #64748b;
-    margin-bottom: 25px;
-    font-size: 14px;
+/* HELICOPTER */
+.helicopter{
+ position:fixed;
+ z-index:10;
+ width:340px;
+ max-width:75vw;
+ top:10%;
+ left:110%;
+ transform:translateX(0);
+ filter:drop-shadow(0 16px 14px #00132680);
+ animation:helicopterArrival 5s cubic-bezier(.25,.75,.25,1) forwards,
+ helicopterHover 3s ease-in-out 5s infinite;
 }
 
-label {
-    display: block;
-    margin: 13px 0 6px;
-    color: #334155;
-    font-weight: bold;
-    font-size: 14px;
+@keyframes helicopterArrival{
+ 0%{left:110%;transform:translateX(0)}
+ 65%{left:50%;transform:translateX(-50%)}
+ 82%{left:50%;transform:translateX(-50%)}
+ 100%{left:50%;transform:translateX(-50%)}
 }
 
-input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 15px;
-    outline: none;
+@keyframes helicopterHover{
+ 0%,100%{margin-top:0}
+ 50%{margin-top:-7px}
 }
 
-input:focus {
-    border-color: #0891b2;
+.rotor{
+ transform-origin:170px 25px;
+ animation:rotorSpin .12s linear infinite;
 }
 
-.password-box {
-    display: flex;
-    gap: 6px;
+.tailRotor{
+ transform-origin:310px 67px;
+ animation:rotorSpin .12s linear infinite;
 }
 
-.password-box input {
-    flex: 1;
+@keyframes rotorSpin{
+ to{transform:rotate(360deg)}
 }
 
-.password-box button {
-    padding: 0 12px;
-    border: 1px solid #cbd5e1;
-    background: #f1f5f9;
-    border-radius: 8px;
-    cursor: pointer;
+/* ROPE */
+.rope{
+ position:fixed;
+ z-index:8;
+ width:3px;
+ height:0;
+ top:calc(10% + 100px);
+ left:50%;
+ transform:translateX(-50%);
+ background:linear-gradient(#eaf6ff,#fff);
+ box-shadow:0 0 8px #fff;
+ animation:ropeDrop 2s ease-in-out 5s forwards;
 }
 
-.main-btn {
-    width: 100%;
-    padding: 13px;
-    margin-top: 22px;
-    background: #075985;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+@keyframes ropeDrop{
+ to{height:105px}
 }
 
-.main-btn:hover {
-    background: #0369a1;
+/* WHITE ROLL / CARPET */
+.carpet-area{
+ position:relative;
+ z-index:5;
+ width:100%;
+ max-width:420px;
+ margin-top:160px;
+ opacity:0;
+ transform:translateY(-90px);
+ animation:carpetArrive 1.8s ease-out 6.7s forwards;
 }
 
-.main-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+@keyframes carpetArrive{
+ 0%{opacity:0;transform:translateY(-90px)}
+ 100%{opacity:1;transform:translateY(0)}
 }
 
-.links {
-    text-align: center;
-    margin-top: 17px;
-    line-height: 2;
-    font-size: 14px;
+.carpet-roll{
+ position:absolute;
+ z-index:7;
+ top:-13px;
+ left:50%;
+ width:calc(100% - 8px);
+ height:25px;
+ transform:translateX(-50%);
+ border-radius:50%;
+ background:linear-gradient(180deg,#fff,#d9e3ed 48%,#fff 75%,#b8c9d8);
+ box-shadow:0 5px 12px #001d3d55;
+ transform-origin:center;
 }
 
-.links a {
-    color: #075985;
-    text-decoration: none;
-    font-weight: bold;
-    cursor: pointer;
+.carpet-roll:before{
+ content:"";
+ position:absolute;
+ left:0;
+ right:0;
+ top:5px;
+ height:13px;
+ border-radius:50%;
+ background:linear-gradient(90deg,#aab9c8,#fff,#c8d5e2);
+ border:1px solid #d5e0eb;
 }
 
-.message {
-    text-align: center;
-    margin-top: 15px;
-    font-size: 14px;
-    overflow-wrap: anywhere;
+/* CARPET UNROLL */
+.carpet-sheet{
+ width:100%;
+ transform:scaleY(0);
+ transform-origin:top;
+ animation:unrollCarpet 2.8s cubic-bezier(.2,.75,.2,1) 7.2s forwards;
 }
 
-.back-link {
-    display: block;
-    text-align: center;
-    margin-top: 20px;
-    color: #075985;
-    text-decoration: none;
-    font-size: 14px;
+@keyframes unrollCarpet{
+ 0%{transform:scaleY(0)}
+ 65%{transform:scaleY(1.04)}
+ 82%{transform:scaleY(.98)}
+ 100%{transform:scaleY(1)}
 }
 
-.footer {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 12px;
-    margin-top: 20px;
+/* OLD LOGIN DESIGN - PRESERVED */
+.login-container{
+ background:white;
+ width:100%;
+ max-width:420px;
+ padding:30px;
+ border-radius:18px;
+ box-shadow:0 10px 35px rgba(0,0,0,.25);
+ position:relative;
+ transform-origin:top center;
 }
 
-.hidden {
-    display: none;
+/* Slight carpet edge */
+.login-container:after{
+ content:"";
+ position:absolute;
+ left:12px;
+ right:12px;
+ bottom:-7px;
+ height:9px;
+ border-radius:0 0 8px 8px;
+ background:linear-gradient(90deg,#dce7f0,#fff,#dce7f0);
+ z-index:-1;
+}
+
+h2{
+ text-align:center;
+ color:#075985;
+ margin-bottom:8px;
+}
+
+.subtitle{
+ text-align:center;
+ color:#64748b;
+ margin-bottom:25px;
+ font-size:14px;
+}
+
+label{
+ display:block;
+ margin:13px 0 6px;
+ color:#334155;
+ font-weight:bold;
+ font-size:14px;
+}
+
+input{
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ font-size:15px;
+ outline:none;
+}
+
+input:focus{border-color:#0891b2}
+
+.password-box{
+ display:flex;
+ gap:6px;
+}
+
+.password-box input{flex:1}
+
+.password-box button{
+ padding:0 12px;
+ border:1px solid #cbd5e1;
+ background:#f1f5f9;
+ border-radius:8px;
+ cursor:pointer;
+}
+
+.main-btn{
+ width:100%;
+ padding:13px;
+ margin-top:22px;
+ background:#075985;
+ color:white;
+ border:none;
+ border-radius:8px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.main-btn:hover{background:#0369a1}
+.main-btn:disabled{opacity:.6;cursor:not-allowed}
+
+.links{
+ text-align:center;
+ margin-top:17px;
+ line-height:2;
+ font-size:14px;
+}
+
+.links a{
+ color:#075985;
+ text-decoration:none;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.message{
+ text-align:center;
+ margin-top:15px;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+
+.back-link{
+ display:block;
+ text-align:center;
+ margin-top:20px;
+ color:#075985;
+ text-decoration:none;
+ font-size:14px;
+}
+
+.footer{
+ text-align:center;
+ color:#94a3b8;
+ font-size:12px;
+ margin-top:20px;
+}
+
+.hidden{display:none}
+
+@media(max-width:480px){
+ body{padding:20px 12px}
+ .helicopter{width:280px;top:9%}
+ .carpet-area{max-width:420px;margin-top:145px}
+ .login-container{padding:25px 22px}
+}
+
+@media(max-height:700px){
+ body{align-items:flex-start}
+ .helicopter{top:4%;width:240px}
+ .carpet-area{margin-top:130px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="login-container">
+<div class="scene">
+ <div class="light"></div>
+ <div class="stars"></div>
+</div>
 
-    <h2 id="heading">ग्राहक लॉगिन</h2>
+<!-- HELICOPTER -->
+<div class="helicopter">
+<svg viewBox="0 0 350 125" width="100%" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="heliBody" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#ffffff"/>
+   <stop offset=".5" stop-color="#dce9f4"/>
+   <stop offset="1" stop-color="#8ca5bd"/>
+  </linearGradient>
+  <linearGradient id="heliGlass" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#5484a8"/>
+   <stop offset=".5" stop-color="#102b48"/>
+   <stop offset="1" stop-color="#06172b"/>
+  </linearGradient>
+ </defs>
 
-    <p class="subtitle" id="subtitle">
-        Anil Jamadhade - Water Tank Cleaning Services
-    </p>
+ <!-- Main rotor -->
+ <g class="rotor">
+  <path d="M170 25 L20 20 Q10 20 8 25 L170 29Z" fill="#e8f1fa"/>
+  <path d="M170 25 L320 20 Q330 20 332 25 L170 29Z" fill="#e8f1fa"/>
+ </g>
+ <rect x="164" y="22" width="12" height="13" rx="4" fill="#647e99"/>
 
-    <form id="authForm">
+ <!-- Tail boom -->
+ <path d="M220 57 L320 65 L320 73 L215 76Z" fill="url(#heliBody)" stroke="#657f99" stroke-width="1.5"/>
+ <path d="M300 65 L312 43 L322 44 L317 75Z" fill="#dce8f2" stroke="#657f99"/>
 
-        <div id="signupFields" class="hidden">
+ <!-- Tail rotor -->
+ <g class="tailRotor">
+  <path d="M310 58 L345 55 L345 61 L310 64Z" fill="#fff"/>
+  <path d="M324 41 L330 41 L333 78 L327 78Z" fill="#fff"/>
+ </g>
 
-            <label id="nameLabel">पूर्ण नाव</label>
-            <input type="text" id="customerName"
-            placeholder="तुमचे पूर्ण नाव">
+ <!-- Body -->
+ <path d="M48 63 Q55 40 105 40 L211 45 Q245 48 260 69 Q254 91 215 96 L88 96 Q50 91 38 77Z"
+       fill="url(#heliBody)" stroke="#657f99" stroke-width="2"/>
 
-            <label id="mobileLabel">मोबाईल नंबर</label>
-            <input type="tel" id="mobile"
-            maxlength="10" placeholder="मोबाईल नंबर">
+ <!-- Front windows -->
+ <path d="M49 63 Q62 45 93 44 L103 77 L53 78Z"
+       fill="url(#heliGlass)" stroke="#f5fbff" stroke-width="2"/>
+ <path d="M108 44 L148 44 L148 79 L112 79Z"
+       fill="url(#heliGlass)" stroke="#f5fbff" stroke-width="2"/>
+ <path d="M153 45 L195 47 L204 80 L153 80Z"
+       fill="url(#heliGlass)" stroke="#f5fbff" stroke-width="2"/>
 
-        </div>
+ <!-- Window shine -->
+ <path d="M62 53 L80 47 L69 72 L57 75Z" fill="#a7dafa" opacity=".45"/>
 
-        <label id="emailLabel">ईमेल</label>
-        <input type="email" id="email"
-        placeholder="तुमचा ईमेल" required>
+ <!-- Blue body stripe -->
+ <path d="M42 79 Q130 91 255 75 L247 87 Q142 103 58 91Z" fill="#0878df"/>
+ <path d="M112 95 L106 105 L216 105 L209 95Z" fill="#dce8f2"/>
 
-        <label id="passwordLabel">पासवर्ड</label>
+ <!-- Landing skids -->
+ <path d="M78 96 L69 110 L229 110 L218 96"
+       fill="none" stroke="#e4edf6" stroke-width="5" stroke-linecap="round"/>
+ <path d="M95 96 L95 103 M205 96 L205 103"
+       stroke="#7189a1" stroke-width="3"/>
 
-        <div class="password-box">
-            <input type="password" id="password"
-            placeholder="पासवर्ड टाका" required>
+ <!-- Lights -->
+ <circle cx="43" cy="76" r="4" fill="#fff"/>
+ <circle cx="252" cy="71" r="4" fill="#ff5b61"/>
+</svg>
+</div>
 
-            <button type="button"
-            onclick="togglePassword()"
-            id="eyeButton">दाखवा</button>
-        </div>
+<!-- ROPE -->
+<div class="rope"></div>
 
-        <button type="submit"
-        class="main-btn" id="submitButton">
-            लॉगिन करा
-        </button>
+<!-- WHITE CARPET AND ORIGINAL LOGIN FORM -->
+<div class="carpet-area">
+ <div class="carpet-roll"></div>
 
-    </form>
+ <div class="carpet-sheet">
+  <div class="login-container">
 
-    <div class="links">
+   <h2 id="heading">ग्राहक लॉगिन</h2>
 
-        <a id="forgotLink"
-        onclick="forgotPassword()">
-            पासवर्ड विसरलात?
-        </a>
+   <p class="subtitle" id="subtitle">
+    Anil Jamadhade - Water Tank Cleaning Services
+   </p>
 
-        <br>
+   <form id="authForm">
 
-        <span id="accountText">
-            नवीन ग्राहक आहात?
-        </span>
+    <div id="signupFields" class="hidden">
 
-        <a id="modeLink" onclick="toggleMode()">
-            नवीन खाते तयार करा
-        </a>
+     <label id="nameLabel">पूर्ण नाव</label>
+     <input type="text" id="customerName"
+     placeholder="तुमचे पूर्ण नाव">
+
+     <label id="mobileLabel">मोबाईल नंबर</label>
+     <input type="tel" id="mobile"
+     maxlength="10" placeholder="मोबाईल नंबर">
 
     </div>
 
-    <p class="message" id="message"></p>
+    <label id="emailLabel">ईमेल</label>
+    <input type="email" id="email"
+    placeholder="तुमचा ईमेल" required>
 
-    <a href="index.html"
-    class="back-link" id="backLink">
-        मुख्य पृष्ठावर परत जा
+    <label id="passwordLabel">पासवर्ड</label>
+
+    <div class="password-box">
+     <input type="password" id="password"
+     placeholder="पासवर्ड टाका" required>
+
+     <button type="button"
+     onclick="togglePassword()"
+     id="eyeButton">दाखवा</button>
+    </div>
+
+    <button type="submit"
+    class="main-btn" id="submitButton">
+     लॉगिन करा
+    </button>
+
+   </form>
+
+   <div class="links">
+    <a id="forgotLink" onclick="forgotPassword()">
+     पासवर्ड विसरलात?
     </a>
+    <br>
+    <span id="accountText">नवीन ग्राहक आहात?</span>
+    <a id="modeLink" onclick="toggleMode()">
+     नवीन खाते तयार करा
+    </a>
+   </div>
 
-    <div class="footer" id="footer">
-        © Anil Jamadhade | Water Tank Cleaning
-    </div>
+   <p class="message" id="message"></p>
 
+   <a href="index.html" class="back-link" id="backLink">
+    मुख्य पृष्ठावर परत जा
+   </a>
+
+   <div class="footer" id="footer">
+    © Anil Jamadhade | Water Tank Cleaning
+   </div>
+
+  </div>
+ </div>
 </div>
 
 <script type="module">
@@ -231,31 +468,30 @@ import { initializeApp } from
 "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    sendPasswordResetEmail,
-    updateProfile
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail,
+ updateProfile
 } from
 "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 import {
-    getFirestore,
-    doc,
-    setDoc,
-    serverTimestamp
+ getFirestore,
+ doc,
+ setDoc,
+ serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-
 const firebaseConfig = {
-    apiKey: "AIzaSyCbexGiiPvGK5iznsPbri2cOd8cq1h1NCo",
-    authDomain: "anil-water-tank-cleaning.firebaseapp.com",
-    projectId: "anil-water-tank-cleaning",
-    storageBucket: "anil-water-tank-cleaning.firebasestorage.app",
-    messagingSenderId: "447019740564",
-    appId: "1:447019740564:web:6c4ed24c98b166a008f381",
-    measurementId: "G-5N2DW9XTPW"
+ apiKey: "AIzaSyCbexGiiPvGK5iznsPbri2cOd8cq1h1NCo",
+ authDomain: "anil-water-tank-cleaning.firebaseapp.com",
+ projectId: "anil-water-tank-cleaning",
+ storageBucket: "anil-water-tank-cleaning.firebasestorage.app",
+ messagingSenderId: "447019740564",
+ appId: "1:447019740564:web:6c4ed24c98b166a008f381",
+ measurementId: "G-5N2DW9XTPW"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -264,370 +500,314 @@ const db = getFirestore(app);
 
 let signupMode = false;
 
-
 /* HOME PAGE SELECTED LANGUAGE */
-
 const savedLanguage =
-    localStorage.getItem("websiteLanguage") || "mr";
+ localStorage.getItem("websiteLanguage") || "mr";
 
 const language =
-    ["mr", "hi", "en"].includes(savedLanguage)
-    ? savedLanguage : "mr";
-
+ ["mr","hi","en"].includes(savedLanguage)
+ ? savedLanguage : "mr";
 
 const translations = {
 
-    mr: {
-        heading: "ग्राहक लॉगिन",
-        subtitle: "Anil Jamadhade - Water Tank Cleaning Services",
-        name: "पूर्ण नाव",
-        namePlaceholder: "तुमचे पूर्ण नाव",
-        mobile: "मोबाईल नंबर",
-        mobilePlaceholder: "मोबाईल नंबर",
-        email: "ईमेल",
-        emailPlaceholder: "तुमचा ईमेल",
-        password: "पासवर्ड",
-        passwordPlaceholder: "पासवर्ड टाका",
-        show: "दाखवा",
-        hide: "लपवा",
-        login: "लॉगिन करा",
-        create: "खाते तयार करा",
-        forgot: "पासवर्ड विसरलात?",
-        newCustomer: "नवीन ग्राहक आहात?",
-        createLink: "नवीन खाते तयार करा",
-        existing: "आधीपासून खाते आहे?",
-        loginLink: "लॉगिन करा",
-        back: "मुख्य पृष्ठावर परत जा",
-        success: "यशस्वी! पुढे जात आहोत...",
-        accountCreated: "तुमचे खाते तयार झाले!",
-        resetSent: "पासवर्ड रीसेट ईमेल पाठवला आहे.",
-        enterEmail: "कृपया आधी ईमेल टाका.",
-        enterName: "कृपया तुमचे पूर्ण नाव टाका.",
-        enterMobile: "कृपया 10 अंकी मोबाईल नंबर टाका.",
-        enterPassword: "कृपया पासवर्ड टाका.",
-        footer: "© Anil Jamadhade | Water Tank Cleaning",
-        errors: {
-            "auth/email-already-in-use": "हा ईमेल आधीपासून वापरात आहे.",
-            "auth/invalid-email": "ईमेल योग्य नाही.",
-            "auth/weak-password": "पासवर्ड किमान 6 अक्षरांचा असावा.",
-            "auth/invalid-credential": "ईमेल किंवा पासवर्ड चुकीचा आहे.",
-            "auth/user-not-found": "या ईमेलवर खाते सापडले नाही.",
-            "auth/wrong-password": "पासवर्ड चुकीचा आहे.",
-            "auth/too-many-requests": "खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा प्रयत्न करा.",
-            "auth/network-request-failed": "इंटरनेट कनेक्शन तपासा."
-        }
-    },
+ mr:{
+  heading:"ग्राहक लॉगिन",
+  subtitle:"Anil Jamadhade - Water Tank Cleaning Services",
+  name:"पूर्ण नाव",
+  namePlaceholder:"तुमचे पूर्ण नाव",
+  mobile:"मोबाईल नंबर",
+  mobilePlaceholder:"मोबाईल नंबर",
+  email:"ईमेल",
+  emailPlaceholder:"तुमचा ईमेल",
+  password:"पासवर्ड",
+  passwordPlaceholder:"पासवर्ड टाका",
+  show:"दाखवा",
+  hide:"लपवा",
+  login:"लॉगिन करा",
+  create:"खाते तयार करा",
+  forgot:"पासवर्ड विसरलात?",
+  newCustomer:"नवीन ग्राहक आहात?",
+  createLink:"नवीन खाते तयार करा",
+  existing:"आधीपासून खाते आहे?",
+  loginLink:"लॉगिन करा",
+  back:"मुख्य पृष्ठावर परत जा",
+  success:"यशस्वी! पुढे जात आहोत...",
+  accountCreated:"तुमचे खाते तयार झाले!",
+  resetSent:"पासवर्ड रीसेट ईमेल पाठवला आहे.",
+  enterEmail:"कृपया आधी ईमेल टाका.",
+  enterName:"कृपया तुमचे पूर्ण नाव टाका.",
+  enterMobile:"कृपया 10 अंकी मोबाईल नंबर टाका.",
+  enterPassword:"कृपया पासवर्ड टाका.",
+  footer:"© Anil Jamadhade | Water Tank Cleaning",
+  errors:{
+   "auth/email-already-in-use":"हा ईमेल आधीपासून वापरात आहे.",
+   "auth/invalid-email":"ईमेल योग्य नाही.",
+   "auth/weak-password":"पासवर्ड किमान 6 अक्षरांचा असावा.",
+   "auth/invalid-credential":"ईमेल किंवा पासवर्ड चुकीचा आहे.",
+   "auth/user-not-found":"या ईमेलवर खाते सापडले नाही.",
+   "auth/wrong-password":"पासवर्ड चुकीचा आहे.",
+   "auth/too-many-requests":"खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा प्रयत्न करा.",
+   "auth/network-request-failed":"इंटरनेट कनेक्शन तपासा."
+  }
+ },
 
-    hi: {
-        heading: "ग्राहक लॉगिन",
-        subtitle: "Anil Jamadhade - Water Tank Cleaning Services",
-        name: "पूरा नाम",
-        namePlaceholder: "अपना पूरा नाम लिखें",
-        mobile: "मोबाइल नंबर",
-        mobilePlaceholder: "मोबाइल नंबर",
-        email: "ईमेल",
-        emailPlaceholder: "अपना ईमेल लिखें",
-        password: "पासवर्ड",
-        passwordPlaceholder: "पासवर्ड डालें",
-        show: "दिखाएं",
-        hide: "छिपाएं",
-        login: "लॉगिन करें",
-        create: "खाता बनाएं",
-        forgot: "पासवर्ड भूल गए?",
-        newCustomer: "नए ग्राहक हैं?",
-        createLink: "नया खाता बनाएं",
-        existing: "पहले से खाता है?",
-        loginLink: "लॉगिन करें",
-        back: "मुख्य पृष्ठ पर वापस जाएं",
-        success: "सफल! आगे जा रहे हैं...",
-        accountCreated: "आपका खाता बन गया है!",
-        resetSent: "पासवर्ड रीसेट ईमेल भेज दिया गया है।",
-        enterEmail: "कृपया पहले ईमेल डालें।",
-        enterName: "कृपया अपना पूरा नाम डालें।",
-        enterMobile: "कृपया 10 अंकों का मोबाइल नंबर डालें।",
-        enterPassword: "कृपया पासवर्ड डालें।",
-        footer: "© Anil Jamadhade | Water Tank Cleaning",
-        errors: {
-            "auth/email-already-in-use": "यह ईमेल पहले से इस्तेमाल हो रहा है।",
-            "auth/invalid-email": "ईमेल सही नहीं है।",
-            "auth/weak-password": "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।",
-            "auth/invalid-credential": "ईमेल या पासवर्ड गलत है।",
-            "auth/user-not-found": "इस ईमेल पर खाता नहीं मिला।",
-            "auth/wrong-password": "पासवर्ड गलत है।",
-            "auth/too-many-requests": "बहुत प्रयास हुए। थोड़ी देर बाद कोशिश करें।",
-            "auth/network-request-failed": "इंटरनेट कनेक्शन जांचें।"
-        }
-    },
+ hi:{
+  heading:"ग्राहक लॉगिन",
+  subtitle:"Anil Jamadhade - Water Tank Cleaning Services",
+  name:"पूरा नाम",
+  namePlaceholder:"अपना पूरा नाम लिखें",
+  mobile:"मोबाइल नंबर",
+  mobilePlaceholder:"मोबाइल नंबर",
+  email:"ईमेल",
+  emailPlaceholder:"अपना ईमेल लिखें",
+  password:"पासवर्ड",
+  passwordPlaceholder:"पासवर्ड डालें",
+  show:"दिखाएं",
+  hide:"छिपाएं",
+  login:"लॉगिन करें",
+  create:"खाता बनाएं",
+  forgot:"पासवर्ड भूल गए?",
+  newCustomer:"नए ग्राहक हैं?",
+  createLink:"नया खाता बनाएं",
+  existing:"पहले से खाता है?",
+  loginLink:"लॉगिन करें",
+  back:"मुख्य पृष्ठ पर वापस जाएं",
+  success:"सफल! आगे जा रहे हैं...",
+  accountCreated:"आपका खाता बन गया है!",
+  resetSent:"पासवर्ड रीसेट ईमेल भेज दिया गया है।",
+  enterEmail:"कृपया पहले ईमेल डालें।",
+  enterName:"कृपया अपना पूरा नाम डालें।",
+  enterMobile:"कृपया 10 अंकों का मोबाइल नंबर डालें।",
+  enterPassword:"कृपया पासवर्ड डालें।",
+  footer:"© Anil Jamadhade | Water Tank Cleaning",
+  errors:{
+   "auth/email-already-in-use":"यह ईमेल पहले से इस्तेमाल हो रहा है।",
+   "auth/invalid-email":"ईमेल सही नहीं है।",
+   "auth/weak-password":"पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।",
+   "auth/invalid-credential":"ईमेल या पासवर्ड गलत है।",
+   "auth/user-not-found":"इस ईमेल पर खाता नहीं मिला।",
+   "auth/wrong-password":"पासवर्ड गलत है।",
+   "auth/too-many-requests":"बहुत प्रयास हुए। थोड़ी देर बाद कोशिश करें।",
+   "auth/network-request-failed":"इंटरनेट कनेक्शन जांचें।"
+  }
+ },
 
-    en: {
-        heading: "Customer Login",
-        subtitle: "Anil Jamadhade - Water Tank Cleaning Services",
-        name: "Full Name",
-        namePlaceholder: "Enter your full name",
-        mobile: "Mobile Number",
-        mobilePlaceholder: "Enter mobile number",
-        email: "Email",
-        emailPlaceholder: "Enter your email",
-        password: "Password",
-        passwordPlaceholder: "Enter password",
-        show: "Show",
-        hide: "Hide",
-        login: "Login",
-        create: "Create Account",
-        forgot: "Forgot Password?",
-        newCustomer: "New customer?",
-        createLink: "Create New Account",
-        existing: "Already have an account?",
-        loginLink: "Login Here",
-        back: "Back to Home Page",
-        success: "Success! Redirecting...",
-        accountCreated: "Your account has been created!",
-        resetSent: "Password reset email has been sent.",
-        enterEmail: "Please enter your email first.",
-        enterName: "Please enter your full name.",
-        enterMobile: "Please enter a valid 10-digit mobile number.",
-        enterPassword: "Please enter your password.",
-        footer: "© Anil Jamadhade | Water Tank Cleaning",
-        errors: {
-            "auth/email-already-in-use": "This email is already in use.",
-            "auth/invalid-email": "Invalid email address.",
-            "auth/weak-password": "Password must be at least 6 characters.",
-            "auth/invalid-credential": "Incorrect email or password.",
-            "auth/user-not-found": "No account found with this email.",
-            "auth/wrong-password": "Incorrect password.",
-            "auth/too-many-requests": "Too many attempts. Please try again later.",
-            "auth/network-request-failed": "Please check your internet connection."
-        }
-    }
+ en:{
+  heading:"Customer Login",
+  subtitle:"Anil Jamadhade - Water Tank Cleaning Services",
+  name:"Full Name",
+  namePlaceholder:"Enter your full name",
+  mobile:"Mobile Number",
+  mobilePlaceholder:"Enter mobile number",
+  email:"Email",
+  emailPlaceholder:"Enter your email",
+  password:"Password",
+  passwordPlaceholder:"Enter password",
+  show:"Show",
+  hide:"Hide",
+  login:"Login",
+  create:"Create Account",
+  forgot:"Forgot Password?",
+  newCustomer:"New customer?",
+  createLink:"Create New Account",
+  existing:"Already have an account?",
+  loginLink:"Login Here",
+  back:"Back to Home Page",
+  success:"Success! Redirecting...",
+  accountCreated:"Your account has been created!",
+  resetSent:"Password reset email has been sent.",
+  enterEmail:"Please enter your email first.",
+  enterName:"Please enter your full name.",
+  enterMobile:"Please enter a valid 10-digit mobile number.",
+  enterPassword:"Please enter your password.",
+  footer:"© Anil Jamadhade | Water Tank Cleaning",
+  errors:{
+   "auth/email-already-in-use":"This email is already in use.",
+   "auth/invalid-email":"Invalid email address.",
+   "auth/weak-password":"Password must be at least 6 characters.",
+   "auth/invalid-credential":"Incorrect email or password.",
+   "auth/user-not-found":"No account found with this email.",
+   "auth/wrong-password":"Incorrect password.",
+   "auth/too-many-requests":"Too many attempts. Please try again later.",
+   "auth/network-request-failed":"Please check your internet connection."
+  }
+ }
 
 };
 
 const t = translations[language];
-
 document.documentElement.lang = language;
 
+function applyLanguage(){
 
-function applyLanguage() {
+ document.getElementById("heading").textContent =
+  signupMode ? t.create : t.heading;
 
-    document.getElementById("heading").textContent =
-        signupMode ? t.create : t.heading;
+ document.getElementById("subtitle").textContent = t.subtitle;
+ document.getElementById("nameLabel").textContent = t.name;
+ document.getElementById("customerName").placeholder = t.namePlaceholder;
+ document.getElementById("mobileLabel").textContent = t.mobile;
+ document.getElementById("mobile").placeholder = t.mobilePlaceholder;
+ document.getElementById("emailLabel").textContent = t.email;
+ document.getElementById("email").placeholder = t.emailPlaceholder;
+ document.getElementById("passwordLabel").textContent = t.password;
+ document.getElementById("password").placeholder = t.passwordPlaceholder;
 
-    document.getElementById("subtitle").textContent =
-        t.subtitle;
+ document.getElementById("submitButton").textContent =
+  signupMode ? t.create : t.login;
 
-    document.getElementById("nameLabel").textContent =
-        t.name;
+ document.getElementById("forgotLink").textContent = t.forgot;
 
-    document.getElementById("customerName").placeholder =
-        t.namePlaceholder;
+ document.getElementById("accountText").textContent =
+  signupMode ? t.existing : t.newCustomer;
 
-    document.getElementById("mobileLabel").textContent =
-        t.mobile;
+ document.getElementById("modeLink").textContent =
+  signupMode ? t.loginLink : t.createLink;
 
-    document.getElementById("mobile").placeholder =
-        t.mobilePlaceholder;
+ document.getElementById("backLink").textContent = t.back;
+ document.getElementById("footer").textContent = t.footer;
 
-    document.getElementById("emailLabel").textContent =
-        t.email;
-
-    document.getElementById("email").placeholder =
-        t.emailPlaceholder;
-
-    document.getElementById("passwordLabel").textContent =
-        t.password;
-
-    document.getElementById("password").placeholder =
-        t.passwordPlaceholder;
-
-    document.getElementById("submitButton").textContent =
-        signupMode ? t.create : t.login;
-
-    document.getElementById("forgotLink").textContent =
-        t.forgot;
-
-    document.getElementById("accountText").textContent =
-        signupMode ? t.existing : t.newCustomer;
-
-    document.getElementById("modeLink").textContent =
-        signupMode ? t.loginLink : t.createLink;
-
-    document.getElementById("backLink").textContent =
-        t.back;
-
-    document.getElementById("footer").textContent =
-        t.footer;
-
-    document.getElementById("eyeButton").textContent =
-        document.getElementById("password").type === "password"
-        ? t.show : t.hide;
+ document.getElementById("eyeButton").textContent =
+  document.getElementById("password").type === "password"
+  ? t.show : t.hide;
 }
 
+window.toggleMode = function(){
 
-window.toggleMode = function() {
+ signupMode = !signupMode;
 
-    signupMode = !signupMode;
+ document.getElementById("signupFields")
+  .classList.toggle("hidden",!signupMode);
 
-    document.getElementById("signupFields")
-        .classList.toggle("hidden", !signupMode);
+ document.getElementById("customerName").required = signupMode;
+ document.getElementById("mobile").required = signupMode;
+ document.getElementById("message").textContent = "";
 
-    document.getElementById("customerName").required =
-        signupMode;
-
-    document.getElementById("mobile").required =
-        signupMode;
-
-    document.getElementById("message").textContent = "";
-
-    applyLanguage();
+ applyLanguage();
 };
 
+window.togglePassword = function(){
 
-window.togglePassword = function() {
+ const password = document.getElementById("password");
 
-    const password = document.getElementById("password");
+ password.type =
+  password.type === "password" ? "text" : "password";
 
-    password.type =
-        password.type === "password" ? "text" : "password";
-
-    applyLanguage();
+ applyLanguage();
 };
 
+window.forgotPassword = async function(){
 
-window.forgotPassword = async function() {
+ const email = document.getElementById("email").value.trim();
+ const message = document.getElementById("message");
 
-    const email =
-        document.getElementById("email").value.trim();
+ if(!email){
+  message.textContent = t.enterEmail;
+  message.style.color = "red";
+  return;
+ }
 
-    const message =
-        document.getElementById("message");
-
-    if (!email) {
-        message.textContent = t.enterEmail;
-        message.style.color = "red";
-        return;
-    }
-
-    try {
-
-        await sendPasswordResetEmail(auth, email);
-
-        message.textContent = t.resetSent;
-        message.style.color = "green";
-
-    } catch (error) {
-
-        message.textContent =
-            t.errors[error.code] || "Something went wrong.";
-
-        message.style.color = "red";
-    }
+ try{
+  await sendPasswordResetEmail(auth,email);
+  message.textContent = t.resetSent;
+  message.style.color = "green";
+ }catch(error){
+  message.textContent =
+   t.errors[error.code] || "Something went wrong.";
+  message.style.color = "red";
+ }
 };
-
 
 document.getElementById("authForm")
-.addEventListener("submit", async function(e) {
+.addEventListener("submit",async function(e){
 
-    e.preventDefault();
+ e.preventDefault();
 
-    const name =
-        document.getElementById("customerName").value.trim();
+ const name = document.getElementById("customerName").value.trim();
+ const mobile = document.getElementById("mobile").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
 
-    const mobile =
-        document.getElementById("mobile").value.trim();
+ const message = document.getElementById("message");
+ const submitButton = document.getElementById("submitButton");
 
-    const email =
-        document.getElementById("email").value.trim();
+ message.textContent = "";
 
-    const password =
-        document.getElementById("password").value;
+ if(signupMode && !name){
+  message.textContent = t.enterName;
+  message.style.color = "red";
+  return;
+ }
 
-    const message =
-        document.getElementById("message");
+ if(signupMode && !/^[0-9]{10}$/.test(mobile)){
+  message.textContent = t.enterMobile;
+  message.style.color = "red";
+  return;
+ }
 
-    const submitButton =
-        document.getElementById("submitButton");
+ if(!email){
+  message.textContent = t.enterEmail;
+  message.style.color = "red";
+  return;
+ }
 
-    message.textContent = "";
+ if(!password){
+  message.textContent = t.enterPassword;
+  message.style.color = "red";
+  return;
+ }
 
-    if (signupMode && !name) {
-        message.textContent = t.enterName;
-        message.style.color = "red";
-        return;
+ submitButton.disabled = true;
+
+ try{
+
+  if(signupMode){
+
+   const userCredential =
+    await createUserWithEmailAndPassword(auth,email,password);
+
+   await updateProfile(userCredential.user,{
+    displayName:name
+   });
+
+   await setDoc(
+    doc(db,"users",userCredential.user.uid),
+    {
+     uid:userCredential.user.uid,
+     username:name,
+     email:email,
+     mobile:mobile,
+     createdAt:serverTimestamp()
     }
+   );
 
-    if (signupMode && !/^[0-9]{10}$/.test(mobile)) {
-        message.textContent = t.enterMobile;
-        message.style.color = "red";
-        return;
-    }
+   message.style.color = "green";
+   message.textContent = t.accountCreated;
 
-    if (!email) {
-        message.textContent = t.enterEmail;
-        message.style.color = "red";
-        return;
-    }
+  }else{
 
-    if (!password) {
-        message.textContent = t.enterPassword;
-        message.style.color = "red";
-        return;
-    }
+   await signInWithEmailAndPassword(auth,email,password);
 
-    submitButton.disabled = true;
+   message.style.color = "green";
+   message.textContent = t.success;
+  }
 
-    try {
+  setTimeout(function(){
+   window.location.href = "dashboard.html";
+  },1200);
 
-        if (signupMode) {
+ }catch(error){
 
-            const userCredential =
-                await createUserWithEmailAndPassword(
-                    auth, email, password
-                );
+  message.style.color = "red";
 
-            await updateProfile(userCredential.user, {
-                displayName: name
-            });
+  message.textContent =
+   t.errors[error.code] ||
+   "Something went wrong. Please try again.";
 
-            await setDoc(
-                doc(db, "users", userCredential.user.uid),
-                {
-                    uid: userCredential.user.uid,
-                    username: name,
-                    email: email,
-                    mobile: mobile,
-                    createdAt: serverTimestamp()
-                }
-            );
-
-            message.style.color = "green";
-            message.textContent = t.accountCreated;
-
-        } else {
-
-            await signInWithEmailAndPassword(
-                auth, email, password
-            );
-
-            message.style.color = "green";
-            message.textContent = t.success;
-        }
-
-        setTimeout(function() {
-            window.location.href = "dashboard.html";
-        }, 1200);
-
-    } catch (error) {
-
-        message.style.color = "red";
-
-        message.textContent =
-            t.errors[error.code] || "Something went wrong. Please try again.";
-
-        submitButton.disabled = false;
-    }
+  submitButton.disabled = false;
+ }
 
 });
-
 
 applyLanguage();
 
